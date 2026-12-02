@@ -31,7 +31,11 @@ metadata ceiling invisible to the image model, and trimming silence flips 79% of
 eval bonafide to spoof (confounded by digital-zero re-padding). No single
 component is a *proven* shortcut; non-speech is recorded as a strong
 complementary cue and shortcut risk
-(`reports/phase1/e1_4_shortcuts/README.md`, section 4.13).
+(`reports/phase1/e1_4_shortcuts/README.md`, section 4.13). E2.1 (cross-dataset
+evaluation) is now in progress; its live state, dataset list, decisions, and
+per-corpus progress are tracked in
+[`reports/phase2/e2_1_cross_dataset/E2.1_PROGRESS.md`](reports/phase2/e2_1_cross_dataset/E2.1_PROGRESS.md)
+— read that before starting any E2.1 work.
 
 ---
 

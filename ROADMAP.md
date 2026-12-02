@@ -28,7 +28,11 @@ speech-only 14.18% and non-speech-only 16.32% (AUC 0.911, above the pre-register
 metadata ceiling invisible to the image model, and trimming silence flips 79% of
 eval bonafide (confounded by digital-zero re-padding). No single component is a
 proven shortcut; non-speech is a strong complementary cue and shortcut risk
-(`reports/phase1/e1_4_shortcuts/README.md`). E2.1 is the next priority.
+(`reports/phase1/e1_4_shortcuts/README.md`). E2.1 (cross-dataset
+evaluation) is now in progress; its live state, dataset list, decisions, and
+per-corpus progress are tracked in
+[`E2.1_PROGRESS.md`](reports/phase2/e2_1_cross_dataset/E2.1_PROGRESS.md) — read
+that before starting any E2.1 work.
 
 ---
 
@@ -420,15 +424,28 @@ the evidence needed to decide whether to scale the current approach.
 
 ### E2.1 Cross-dataset evaluation
 
-- **Question:** Does performance survive a change of corpus and recording
-  condition?
-- **Method:** Evaluate the frozen baseline on ASVspoof 2019 LA eval (in-domain),
-  ASVspoof 2021 DF/LA, WaveFake, In-the-Wild, and any licensed external corpus
-  with bonafide controls. Do not fine-tune on the target corpus.
-- **Success criterion:** EER and AUC per corpus, with the domain gap stated
-  explicitly. Identify the worst-performing corpus and attack family.
-- **Artifact:** `reports/phase2/e2_1_cross_dataset/` with a benchmark table and
-  licensing notes.
+**Status: in progress (2026-12-02).** Live state, dataset list, decisions, and
+per-corpus progress are tracked in
+[`reports/phase2/e2_1_cross_dataset/E2.1_PROGRESS.md`](reports/phase2/e2_1_cross_dataset/E2.1_PROGRESS.md).
+Read that file before starting any E2.1 work.
+
+- **Question:** Does performance survive a change of corpus, recording condition,
+  and generation-technology era?
+- **Method:** Evaluate the frozen baseline (no fine-tuning) on an era ladder of
+  bonafide-controlled external corpora, one at a time (download → process →
+  evaluate → log statistics):
+  1. ASVspoof 2019 LA eval — in-domain control (already held);
+  2. ASVspoof 2021 LA — telephony codec/channel shift;
+  3. ASVspoof 2021 DF — compression shift;
+  4. ASVspoof 5, Track 1, uncompressed eval — modern + adversarial SOTA;
+  5. In-the-Wild — realistic scraped media.
+  Plus a small custom ElevenLabs probe (matched bonafide and a
+  watermark-vs-open-source control) to test the motivating observation directly.
+- **Success criterion:** EER and AUC per corpus (threshold-free, primary), with
+  the domain gap stated explicitly. Identify the worst-performing corpus and
+  attack family.
+- **Artifact:** `reports/phase2/e2_1_cross_dataset/` with a benchmark table,
+  licensing notes, per-corpus manifests, and `E2.1_PROGRESS.md`.
 
 ### E2.2 Codec and channel robustness
 
