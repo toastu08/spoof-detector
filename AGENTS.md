@@ -6,10 +6,10 @@ Read this file before changing code, data, models, or experiment claims. For the
 prioritized research plan, read [`ROADMAP.md`](./ROADMAP.md). This file records
 what is true today; the roadmap records what we intend to test next.
 
-Last verified: 2026-11-28. Notebook MCP status re-verified 2026-11-13.
+Last verified: 2026-12-02. Notebook MCP status re-verified 2026-11-13.
 
-**Current status (2026-11-28):** E0.1, E0.2, E0.3, E0.4, and E0.5 complete, and
-E1.1 and E1.2 complete. The 10,080-clip training subset is reconstructed at
+**Current status (2026-12-02):** E0.1, E0.2, E0.3, E0.4, and E0.5 complete, and
+E1.1, E1.2 and E1.4 complete. The 10,080-clip training subset is reconstructed at
 `data/derived/train_seed42/` with manifest `manifests/train_seed42.csv`. The
 evaluation harness scores full dev/eval from one command, both first-iteration
 checkpoints have a frozen, reproducibility-audited baseline under
@@ -22,7 +22,16 @@ preprocessing contract. E1.2 ablated colormap, orientation, dB scaling and PNG
 encoding over the fixed `mel128` representation and found them all largely
 irrelevant, with orientation a small colormap-dependent interaction
 (`reports/phase1/e1_2_rendering/README.md`); the canonical `mel128` + `magma` +
-`origin='lower'` contract stands (section 4.12).
+`origin='lower'` contract stands (section 4.12). E1.4 tested silence/noise,
+duration and metadata controls and found that speech and non-speech content are
+**complementary**: the full image is best (eval EER 11.41%), speech-only 14.18%,
+non-speech-only 16.32% (AUC 0.911, clearing the pre-registered 0.70 above-chance
+flag), while duration-only is at chance (AUC 0.386), `system_id` is a perfect
+metadata ceiling invisible to the image model, and trimming silence flips 79% of
+eval bonafide to spoof (confounded by digital-zero re-padding). No single
+component is a *proven* shortcut; non-speech is recorded as a strong
+complementary cue and shortcut risk
+(`reports/phase1/e1_4_shortcuts/README.md`, section 4.13).
 
 ---
 
@@ -101,7 +110,7 @@ was trained on.
 | `Bibliography/` | Papers and sources for the user | **Gitignored; agents must not read** (see G1) |
 | `app.py` | FastAPI inference demo | Working; strict checkpoint load and shared preprocessing; see section 4.5 |
 | `templates/index.html` | Browser UI for the demo | Working |
-| `Models/Iteration1/` | First-iteration checkpoints, `MODELS.md`, E1.1 probes under `e_1_1/`, and E1.2 probes under `e_1_2/` | Existing; renamed from the misspelled `Models/Itteration1/` on 2026-11-16 |
+| `Models/Iteration1/` | First-iteration checkpoints, `MODELS.md`, E1.1 probes under `e_1_1/`, E1.2 probes under `e_1_2/`, and E1.4 probes under `e_1_4/` | Existing; renamed from the misspelled `Models/Itteration1/` on 2026-11-16 |
 | `best_audio_spoof_model_unweighted.pth` | Root checkpoint actually loaded by `app.py` | Existing; do not overwrite |
 | `data/LA/` | Extracted ASVspoof 2019 LA audio and protocols | Existing; do not overwrite |
 | `data/archive.zip` | Kaggle download zip of the extracted `data/LA` tree | Deleted 2026-11-07 after verification; hashes kept in `manifests/asvspoof2019_la.meta.json` |
@@ -109,18 +118,20 @@ was trained on.
 | `data/derived/train_seed42/` | Reconstructed 10,080-image first-iteration training set (E0.1) | New; 257 MB; gitignored |
 | `data/derived/e1_1_frontend/` | Six E1.1 front-end image sets, train/dev/eval (~637k PNGs, ~16 GB) | E1.1; gitignored |
 | `data/derived/e1_2_rendering/` | Eight E1.2 rendering-condition image sets, train/dev/eval (~637k PNGs, ~22 GB) | E1.2; gitignored |
-| `manifests/` | Data manifests and metadata | `train_seed42.csv` + `.meta.json`; `asvspoof2019_la.meta.json`; `e1_1_frontend/`, `e1_2_rendering/` (generated, gitignored) |
-| `reports/` | Experiment reports | `phase0/E0.1/` … `phase0/E0.5/`; `phase1/e1_1_frontend/`, `phase1/e1_2_rendering/`; `audit/` |
+| `data/derived/e1_4_shortcuts/` | Three E1.4 shortcut image sets, train/dev/eval (~318k PNGs, ~8 GB) | E1.4; gitignored |
+| `manifests/` | Data manifests and metadata | `train_seed42.csv` + `.meta.json`; `asvspoof2019_la.meta.json`; `e1_1_frontend/`, `e1_2_rendering/`, `e1_4_shortcuts/` (generated, gitignored) |
+| `reports/` | Experiment reports | `phase0/E0.1/` … `phase0/E0.5/`; `phase1/e1_1_frontend/`, `phase1/e1_2_rendering/`, `phase1/e1_4_shortcuts/`; `audit/` |
 | `reports/audit/` | E0.5 data/leakage audit report | `data_audit.md` + `data_audit.json` (PASS) |
 | `reports/phase1/e1_1_frontend/` | E1.1 pre-registration, results, per-attack table, `export_manifest.json`, `README.md` | Complete; see 4.11 |
 | `reports/phase1/e1_2_rendering/` | E1.2 pre-registration, results, per-attack table, `export_manifest.json`, `README.md` | Complete; see 4.12 |
-| `scripts/` | Thin CLI entry points | `reproduce_train_seed42.py`, `verify_asvspoof2019_la.py`, `freeze_baseline.py`, `audit_data.py`, `export_e1_1_frontends.py`, `train_e1_1_probes.py`, `evaluate_e1_1.py`, `summarize_e1_1.py`, `export_e1_2_rendering.py`, `train_e1_2_probes.py`, `evaluate_e1_2.py`, `summarize_e1_2.py` |
+| `reports/phase1/e1_4_shortcuts/` | E1.4 pre-registration, results, per-attack table, feature-probe and silence-trim tables, `export_manifest.json`, `README.md` | Complete; see 4.13 |
+| `scripts/` | Thin CLI entry points | `reproduce_train_seed42.py`, `verify_asvspoof2019_la.py`, `freeze_baseline.py`, `audit_data.py`, `export_e1_1_frontends.py`, `train_e1_1_probes.py`, `evaluate_e1_1.py`, `summarize_e1_1.py`, `export_e1_2_rendering.py`, `train_e1_2_probes.py`, `evaluate_e1_2.py`, `summarize_e1_2.py`, `export_e1_4_shortcuts.py`, `train_e1_4_probes.py`, `evaluate_e1_4.py`, `summarize_e1_4.py`, `e1_4_silence_trim.py` |
 | `tests/test1/` | Eight ElevenLabs clips plus `test1-results.csv` | Existing; do not overwrite |
-| `tests/` | Automated tests | E0.1 reconstruction, dataset validation, metrics, model loading, evaluation, baseline audit, data audit, preprocessing contract, app contract, E1.1 front-ends/probe training/pipeline, E1.2 rendering/export/summarize |
-| `src/spoof_detection/` | Reusable package code | `protocol.py`, `sampling.py`, `preprocess.py`, `frontends.py`, `frontend_export.py`, `rendering.py`, `rendering_export.py`, `train_probe.py`, `dataset.py`, `model.py`, `metrics.py`, `evaluate.py`, `baseline.py`, `audit.py` |
+| `tests/` | Automated tests | E0.1 reconstruction, dataset validation, metrics, model loading, evaluation, baseline audit, data audit, preprocessing contract, app contract, E1.1 front-ends/probe training/pipeline, E1.2 rendering/export/summarize, E1.4 shortcuts/feature probes/summarize |
+| `src/spoof_detection/` | Reusable package code | `protocol.py`, `sampling.py`, `preprocess.py`, `frontends.py`, `frontend_export.py`, `rendering.py`, `rendering_export.py`, `shortcuts.py`, `shortcuts_export.py`, `feature_probe.py`, `train_probe.py`, `dataset.py`, `model.py`, `metrics.py`, `evaluate.py`, `baseline.py`, `audit.py` |
 | `reports/baseline/` | Frozen two-checkpoint `metrics.json`, per-clip scores, `summary.md`, and `freeze_report.json` | E0.3 two-checkpoint dev+eval baseline |
 | `pyproject.toml`, `uv.lock` | Project metadata and locked dependencies | Source of truth for dependencies |
-| `makefile` | `make app`, `make test`, `make verify-data`, `make audit-data`, `make evaluate`, `make evaluate-rerun`, `make freeze-baseline`, `make e1-1{,-export,-train,-evaluate,-summarize}`, `make e1-2{,-export,-train,-evaluate,-summarize}` | Working |
+| `makefile` | `make app`, `make test`, `make verify-data`, `make audit-data`, `make evaluate`, `make evaluate-rerun`, `make freeze-baseline`, `make e1-1{,-export,-train,-evaluate,-summarize}`, `make e1-2{,-export,-train,-evaluate,-summarize}`, `make e1-4{,-export,-train,-evaluate,-summarize,-trim}` | Working |
 | `README.md` | Setup, data acquisition, demo, and limitations | Written; keep commands in sync |
 
 ---
@@ -574,6 +585,72 @@ The E1.2 images are rendered from audited audio with the audited contract and
 `magma_flip` is pixel-identical to the audited export, but the ~637k new PNGs are
 not themselves hash-audited.
 
+### 4.13 Shortcut controls (E1.4, complete)
+
+`reports/phase1/e1_4_shortcuts/README.md` reports the E1.4 ablation. Three image
+conditions over the fixed `mel128` representation (`full`, `speech_only`,
+`nonspeech_only`), three feature probes (`duration_only`, `metadata_system_id`,
+`metadata_speaker_id`), and one attribution analysis (bonafide silence trim on the
+frozen unweighted baseline). Recipe: seed 42, unweighted BCE, Adam 1e-3, batch 32,
+≤20 epochs, patience 5 on full-dev loss, train-mode BN. Probes are in
+`Models/Iteration1/e_1_4/`.
+
+A frame is speech when its RMS energy is within 30 dB of the clip's per-frame
+energy peak; masked frames are set to the colormap bottom after min-max
+normalisation, so kept frames are pixel-identical to `full`.
+
+Contract: dev A01–A06, 24,844 (2,548/22,296), used for early stopping; eval
+A07–A19, 71,237 (7,355/63,882), the clean estimate; EER/AUC threshold-free. Eval
+EER / AUC:
+
+| Condition | eval EER | eval AUC | ΔEER vs `full` |
+|---|---:|---:|---:|
+| `full` (control) | 11.41% | 0.9536 | — |
+| `speech_only` | 14.18% | 0.9326 | +2.77 |
+| `nonspeech_only` | 16.32% | 0.9113 | +4.91 |
+
+Key verified facts:
+
+- `full` is pixel-identical to `data/dataset_img` (25/25 sampled clips per split)
+  and reproduces E1.1 `mel128` / E1.2 `magma_flip` **exactly** (eval 11.41% /
+  0.9536; dev 5.68% / 0.9876). All image probes strict-load (124 keys, 0
+  missing/unexpected).
+- **Speech and non-speech are complementary.** `full` is best; both masked
+  conditions are worse, but each wins different eval attacks. Non-speech beats
+  speech on A10 (4.72% vs 10.11%), A12 (2.49% vs 12.25%) and A13 (2.44% vs
+  8.93%); speech collapses on A18 (36.20% vs 27.02% non-speech, 18.56% full);
+  non-speech collapses on A19 (39.56% vs 17.30% speech).
+- **Non-speech alone is above chance** (eval AUC 0.911, clearing the
+  pre-registered 0.70 flag), so it is a strong *complementary* cue and shortcut
+  *risk*, not a clean null. It is not a proven shortcut: the control probe tests
+  sufficiency, not usage, and the full model is strictly better.
+- **Mechanism:** the class-correlated silence fraction. Eval speech-fraction is
+  0.431 (bonafide) vs 0.567 (spoof); same sign on dev (0.449/0.534) and train
+  (0.466/0.530).
+- **Silence-trim attribution:** on the 9,903 dev+eval bonafide clips, the frozen
+  unweighted baseline's mean spoof score rises 0.233 → 0.928; 78.4% flip to spoof
+  (79.2% eval / 76.3% dev). Confounded by digital-zero re-padding; an upper-bound
+  attribution.
+- **Duration alone is at/below chance** (`duration_only` eval AUC 0.386; train
+  durations 3.39 s bonafide vs 3.40 s spoof), so the non-speech cue is
+  silence/texture, not duration.
+- **Metadata behaves as a ceiling:** `metadata_system_id` AUC 1.000 (the label is
+  the presence of a spoof-system ID; invisible to the image model),
+  `metadata_speaker_id` AUC 0.500 (no speaker leak; dev/eval speakers unseen).
+- **No change to the canonical contract.** No single component replaces `full`;
+  the verdict is "complementary cue / shortcut risk", with the interpretation
+  deviation logged in the report.
+
+Every condition is a **single seed**; the 2.8–4.9 point ordering gaps are within
+unmeasured training-seed variance, while the AUC 0.911 and 79% flip are large
+enough to be robust. Cross-corpus generalisation (E2.1) is the key test of whether
+the silence cue inflates the in-domain EER.
+
+Not yet covered: `make audit-data` does not hash `data/derived/e1_4_shortcuts/`.
+The E1.4 images are rendered from audited `data/LA` with the audited contract and
+`full` is pixel-identical to the audited export, but the ~318k new PNGs are not
+themselves hash-audited.
+
 ---
 
 ## 5. Guardrails (hard rules)
@@ -808,6 +885,15 @@ make e1-1-summarize   # regenerates summary.csv, per_attack_eer.csv, RESULTS.md
 # scope to one condition (command-line assignment overrides the makefile default)
 make E1_1_FRONTENDS=mel128 e1-1
 
+# E1.4 shortcut ablation: export -> train -> evaluate -> summarize, plus attribution
+make e1-4
+# individual stages
+make e1-4-export      # ~318k PNGs into data/derived/e1_4_shortcuts/ (~8 GB)
+make e1-4-train       # 3 image probes + 3 feature probes into Models/Iteration1/e_1_4/
+make e1-4-evaluate    # harness output into reports/phase1/e1_4_shortcuts/runs/
+make e1-4-summarize   # regenerates summary.csv, per_attack_eer.csv, feature_probes.csv, RESULTS.md
+make e1-4-trim        # frozen-baseline bonafide silence-trimmed attribution
+
 # Smoke-test the harness on a deterministic 100-clip-per-split subset
 uv run python -m spoof_detection.evaluate \
   --checkpoint Models/Iteration1/best_audio_spoof_model_unweighted.pth \
@@ -869,20 +955,28 @@ is complete.
     `tests/test_audit.py`; E1.1 added `frontends.py`, `frontend_export.py`,
     `train_probe.py` and their tests. `README.md` documents setup, data
     acquisition, evaluation, and the audit. There is still no CI pipeline.
-12. **E1.1 and E1.2 are single-seed and outside the data audit.** Every
-    condition in sections 4.11 and 4.12 is one training run, and no confidence
+12. **E1.1, E1.2 and E1.4 are single-seed and outside the data audit.** Every
+    condition in sections 4.11–4.13 is one training run, and no confidence
     intervals or significance tests exist, so the 1–3 point EER gaps are
     suggestive rather than decisive. The cheapest open follow-ups are multi-seed
-    replications: `mel128`, `mel256`, `linear_stft`, `randproj128` (E1.1) and
+    replications: `mel128`, `mel256`, `linear_stft`, `randproj128` (E1.1);
     `magma_flip`, `viridis_flip`, `viridis_noflip`, `gray_noflip` (E1.2, to
-    resolve the orientation interaction). `make audit-data` also does not yet
-    hash `data/derived/e1_1_frontend/` or `data/derived/e1_2_rendering/`.
-13. **Rendering shortcuts ruled out; silence/noise/duration still open.** E1.2
-    found colormap, contrast normalisation and PNG encoding to be irrelevant and
-    orientation only a small colormap-dependent interaction (section 4.12), so a
-    colormap/contrast/encoding shortcut is no longer a live hypothesis. The
-    remaining shortcut question — silence, noise, and duration controls — remains
-    with E1.4.
+    resolve the orientation interaction); and `full`, `speech_only`,
+    `nonspeech_only` (E1.4, to put error bars on the complementary-cue gaps).
+    `make audit-data` also does not yet hash `data/derived/e1_1_frontend/`,
+    `data/derived/e1_2_rendering/` or `data/derived/e1_4_shortcuts/`.
+13. **Shortcut controls tested; non-speech is a complementary cue, not a proven
+    shortcut.** E1.2 found colormap, contrast normalisation and PNG encoding to
+    be irrelevant and orientation only a small colormap-dependent interaction
+    (section 4.12), so a colormap/contrast/encoding shortcut is no longer a live
+    hypothesis. E1.4 tested silence/noise, duration and metadata (section 4.13):
+    the full image is best, speech and non-speech are complementary (per-attack
+    they trade off), non-speech alone is above chance (AUC 0.911, a shortcut
+    *risk*) but does not replace the full model, duration alone is at chance, and
+    the silence-trim attribution is confounded by digital-zero re-padding. E1.4
+    did not establish a *proven* shortcut; its interpretation deviation is logged
+    in the report. Cross-corpus (E2.1), a cleaner natural-noise silence ablation,
+    and speech-fraction-matched evaluation are the open follow-ups.
 
 ---
 
@@ -940,3 +1034,11 @@ For any new task:
   run.
 - [`Models/Iteration1/e_1_2/MODELS.md`](./Models/Iteration1/e_1_2/MODELS.md): E1.2
   probe checkpoints, training config and evaluation table.
+- [`reports/phase1/e1_4_shortcuts/README.md`](./reports/phase1/e1_4_shortcuts/README.md):
+  E1.4 shortcut controls: complementary speech/non-speech cues, duration and
+  metadata probes, silence-trim attribution, threats to validity.
+- [`reports/phase1/e1_4_shortcuts/PREREGISTRATION.md`](./reports/phase1/e1_4_shortcuts/PREREGISTRATION.md):
+  E1.4 question, conditions, segmentation rule, metric contract and decision
+  rules fixed before the run.
+- [`Models/Iteration1/e_1_4/MODELS.md`](./Models/Iteration1/e_1_4/MODELS.md): E1.4
+  image and feature probes, training config and evaluation table.

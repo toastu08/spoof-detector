@@ -1,0 +1,454 @@
+{
+  "experiment": "E1.4",
+  "title": "Is the model using spoofing cues or shortcuts?",
+  "generated_at_utc": "2026-11-30T23:03:59+00:00",
+  "command": "'/home/toastu/Research/Spoof Detection/.venv/bin/python' scripts/export_e1_4_shortcuts.py --conditions full speech_only nonspeech_only --output-root data/derived/e1_4_shortcuts --manifest-root manifests/e1_4_shortcuts --report-path reports/phase1/e1_4_shortcuts/export_manifest.json",
+  "git": {
+    "commit": "3e1730a31156048bde80d2d93f365a4bc1a4d797",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Linux-7.2.9-201.fc44.x86_64-x86_64-with-glibc2.43",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "librosa": "1.0.0",
+    "matplotlib": "3.11.2"
+  },
+  "sources": {
+    "train_manifest": "manifests/train_seed42.csv",
+    "train_manifest_sha256": "22f98abdf3392e04f7df3632809f81d033d5687773946cd103f5066846ed195e",
+    "data_root": "data/LA"
+  },
+  "output_root": "data/derived/e1_4_shortcuts",
+  "manifest_root": "manifests/e1_4_shortcuts",
+  "limit": null,
+  "conditions": {
+    "full": {
+      "version": "mel128-magma-4s-v1",
+      "condition": "full",
+      "description": "Existing 128-band mel contract (control: no masking)",
+      "representation": "mel128",
+      "representation_version": "mel128-magma-4s-v1",
+      "params": {
+        "n_mels": 128,
+        "n_fft": 2048,
+        "hop_length": 512,
+        "power_to_db_ref": "np.max",
+        "speech_db_gap": 30.0,
+        "mask_keep": "all",
+        "mask_fill": "colormap bottom (0.0 after min-max normalisation)"
+      },
+      "colormap": "magma",
+      "orientation": "lower",
+      "flip": true,
+      "encoding": "RGBA",
+      "sample_rate": 16000,
+      "target_seconds": 4,
+      "target_length": 64000,
+      "resize": [
+        224,
+        224
+      ],
+      "imagenet_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "imagenet_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "speech_only": {
+      "version": "mel128-magma-speech-only-4s-v1",
+      "condition": "speech_only",
+      "description": "128-band mel, speech frames kept, non-speech masked to black",
+      "representation": "mel128",
+      "representation_version": "mel128-magma-4s-v1",
+      "params": {
+        "n_mels": 128,
+        "n_fft": 2048,
+        "hop_length": 512,
+        "power_to_db_ref": "np.max",
+        "speech_db_gap": 30.0,
+        "mask_keep": "speech",
+        "mask_fill": "colormap bottom (0.0 after min-max normalisation)"
+      },
+      "colormap": "magma",
+      "orientation": "lower",
+      "flip": true,
+      "encoding": "RGBA",
+      "sample_rate": 16000,
+      "target_seconds": 4,
+      "target_length": 64000,
+      "resize": [
+        224,
+        224
+      ],
+      "imagenet_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "imagenet_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "nonspeech_only": {
+      "version": "mel128-magma-nonspeech-only-4s-v1",
+      "condition": "nonspeech_only",
+      "description": "128-band mel, non-speech frames kept, speech masked to black",
+      "representation": "mel128",
+      "representation_version": "mel128-magma-4s-v1",
+      "params": {
+        "n_mels": 128,
+        "n_fft": 2048,
+        "hop_length": 512,
+        "power_to_db_ref": "np.max",
+        "speech_db_gap": 30.0,
+        "mask_keep": "nonspeech",
+        "mask_fill": "colormap bottom (0.0 after min-max normalisation)"
+      },
+      "colormap": "magma",
+      "orientation": "lower",
+      "flip": true,
+      "encoding": "RGBA",
+      "sample_rate": 16000,
+      "target_seconds": 4,
+      "target_length": 64000,
+      "resize": [
+        224,
+        224
+      ],
+      "imagenet_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "imagenet_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "splits": {
+    "train": {
+      "counts": {
+        "total": 10080,
+        "bonafide": 2580,
+        "spoof": 7500
+      },
+      "conditions": {
+        "full": {
+          "counts": {
+            "total": 10080,
+            "bonafide": 2580,
+            "spoof": 7500
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/full/train",
+          "metadata": "data/derived/e1_4_shortcuts/full/train/metadata_train_seed42.csv",
+          "metadata_sha256": "db0f884aaafd1b62c952e4a49750fda8f235b14be1075512b82eabec812f3468",
+          "manifest": "manifests/e1_4_shortcuts/full_train.csv",
+          "manifest_sha256": "677cc13347abe93d074225558dd9365cda4845f87e486dc33a81c3280011176a",
+          "sample_sha256": {
+            "0": "4b7aa6435a090d9e5207582045e4f24a422893b00b4dcdbac2b478a5689b099b",
+            "1": "0aa9655a4403947d051646e089fc0bd44b70b03fb4b0e50c3c45ed3105d64a6a",
+            "2": "c2c339a868b91c9ce2ca2ba8673135fd62cf119416eee58a037b7351e8896506",
+            "3": "0314225c608e97174197dd1acc6b03c0b2882d981ba09c2a128fc42131058487",
+            "4": "c8476c753343b21abcb6ed2eb4bb17ac98232efe803a1a1341d22bc6b0b07c10"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        },
+        "speech_only": {
+          "counts": {
+            "total": 10080,
+            "bonafide": 2580,
+            "spoof": 7500
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/speech_only/train",
+          "metadata": "data/derived/e1_4_shortcuts/speech_only/train/metadata_train_seed42.csv",
+          "metadata_sha256": "2ced982ae12082ca2d72f216cbdb7439cd37b6e373a5adeac6464611dcea34cd",
+          "manifest": "manifests/e1_4_shortcuts/speech_only_train.csv",
+          "manifest_sha256": "bc59b195ff0202d37475b45702e434b44ba0324fc20b322d6b76fa110c2278c1",
+          "sample_sha256": {
+            "0": "96332b89f2222e77b179240eec056a3525104b0e89ff0c51ff45bba20db33596",
+            "1": "587070b80b536054514bfc0cf9ecfd6311fc132b676b6ad721d47918f6a66122",
+            "2": "8c858deabae64c236c662ce2484ae085f206b7812c83a69960462eeeb6f9acf5",
+            "3": "46d096f2ab1cc105f1155fbc8ab53d2cadc134552b1a6a4a1d488c9b42fbb213",
+            "4": "c11668a27e0e94f6326d0bd95358ac71c0bf95a8c308375b67c7ab39aeb446a9"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        },
+        "nonspeech_only": {
+          "counts": {
+            "total": 10080,
+            "bonafide": 2580,
+            "spoof": 7500
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/nonspeech_only/train",
+          "metadata": "data/derived/e1_4_shortcuts/nonspeech_only/train/metadata_train_seed42.csv",
+          "metadata_sha256": "fcf7f121427946be3f1bffcb8328b94628c57bfbfaf3129a71b814ec4a3a38b4",
+          "manifest": "manifests/e1_4_shortcuts/nonspeech_only_train.csv",
+          "manifest_sha256": "c7768b9f8da81352e269007ad76afd6bea9bbed9428f44ccfa321d69befbf635",
+          "sample_sha256": {
+            "0": "b72854bf66a8b900551cf0d643ea36731d3b2ffb174884459e7ac2a59587d4fe",
+            "1": "a54ae9ca364d5226b11c13cc24e4e40621b46dde60d23fe1930887c080347b9b",
+            "2": "06ad2625a7acbdba044c1d747f939baa8245d64060af000a8985ed92820dbc1c",
+            "3": "9f9322f1abf687663d5a589568e624fdc30984d8862946eb239648ce87a7d11f",
+            "4": "e363e472977fc254015463b90e847e14866519c9440ca81f346e52d2c2b3a2cd"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        }
+      },
+      "control_parity": {
+        "checked": 25,
+        "matched": 25,
+        "mismatched": 0,
+        "missing_reference": 0,
+        "mismatch_examples": [],
+        "reference_root": "data/dataset_img/train"
+      }
+    },
+    "dev": {
+      "counts": {
+        "total": 24844,
+        "bonafide": 2548,
+        "spoof": 22296
+      },
+      "conditions": {
+        "full": {
+          "counts": {
+            "total": 24844,
+            "bonafide": 2548,
+            "spoof": 22296
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/full/dev",
+          "metadata": "data/derived/e1_4_shortcuts/full/dev/metadata_dev.csv",
+          "metadata_sha256": "0230353dc8cf951e4d5579cd8344312ef71b0bd2e58fc0a0aece1d90071872f6",
+          "manifest": "manifests/e1_4_shortcuts/full_dev.csv",
+          "manifest_sha256": "c8e4d53d975b1591a843788789fdc49407ef76266970a83dfc5db837d9781823",
+          "sample_sha256": {
+            "0": "8ce9069ec74270236b81af1b95c42de17500bf11781bf443c525d6d7c95aa02c",
+            "1": "fa2db8e025773384f3d6fd6cdc04c3878819aec83880f14841fc81a7b718b185",
+            "2": "d190dda7cb97246e3af9a8c7c1959eb4db6b31364814a96f5ec7577f549450d8",
+            "3": "689ff2ab20c3a58072df6a78c72e9fff1bb2634369e67439278e0ebb49cb796f",
+            "4": "91e8f80881e171d7f4881eb99dc9f92a08e75e1cb416da5ed45eef449c43b50e"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        },
+        "speech_only": {
+          "counts": {
+            "total": 24844,
+            "bonafide": 2548,
+            "spoof": 22296
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/speech_only/dev",
+          "metadata": "data/derived/e1_4_shortcuts/speech_only/dev/metadata_dev.csv",
+          "metadata_sha256": "4b13cc902821589f2a349f6d4e38ba05d22f6fcbeb9ef0bb849fca761c7984e9",
+          "manifest": "manifests/e1_4_shortcuts/speech_only_dev.csv",
+          "manifest_sha256": "ab9af5606001743c0a2da17524a13ea4e9030751e0f057ec3c55fa6159573eb7",
+          "sample_sha256": {
+            "0": "4dd8502cf5b941df9156bc954c41ae42143aef21cced1dd60e23f67f2942c18d",
+            "1": "66d23c90d1dd383565569a5dded6db41e71de47d813de63c393c9dbaa147d445",
+            "2": "4580ca99168778fd8a39b0e22c4472f5eb83c88748510fa3138c96e654a5750b",
+            "3": "ed66ca9f56c7950c475a133905fa979b76e27c8fe7d33620d10cff2245cf17f3",
+            "4": "017270ebab440c23db9b9a2511d24096674525fa8a00b49d90867b9b4c2c3a63"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        },
+        "nonspeech_only": {
+          "counts": {
+            "total": 24844,
+            "bonafide": 2548,
+            "spoof": 22296
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/nonspeech_only/dev",
+          "metadata": "data/derived/e1_4_shortcuts/nonspeech_only/dev/metadata_dev.csv",
+          "metadata_sha256": "e9b07c10e7a9d4d9b6f7603ecbef155b5f54ee02b099b79378916df8b0add2f3",
+          "manifest": "manifests/e1_4_shortcuts/nonspeech_only_dev.csv",
+          "manifest_sha256": "8dc1a8561d66880ad2e9f77a93dad09674e2be95bca240434f4f7bf37a0d29ee",
+          "sample_sha256": {
+            "0": "93fb6cee6336a2296d0a0b6171b21d02b932bc5d6c9e762cf2eeaa84a6d8ee41",
+            "1": "9a0f8c2c8ad4724684cc8a30e001f0870ecb9cb962e1a81aabcf841a43d9fb90",
+            "2": "cb8f67e6889c42d4e2b9a11b6ab0e17cf1aef7af9f7583e4cd9eeb64d376c206",
+            "3": "747ca77ceb583208105e436e2a318f4ba55ad6e6c6ca2488792847c4c33b3435",
+            "4": "c78baf0e7789ad78ec0d03d11ff2152e3181c952f4e02007668970ddd2c238b1"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        }
+      },
+      "control_parity": {
+        "checked": 25,
+        "matched": 25,
+        "mismatched": 0,
+        "missing_reference": 0,
+        "mismatch_examples": [],
+        "reference_root": "data/dataset_img/dev"
+      }
+    },
+    "eval": {
+      "counts": {
+        "total": 71237,
+        "bonafide": 7355,
+        "spoof": 63882
+      },
+      "conditions": {
+        "full": {
+          "counts": {
+            "total": 71237,
+            "bonafide": 7355,
+            "spoof": 63882
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/full/eval",
+          "metadata": "data/derived/e1_4_shortcuts/full/eval/metadata_eval.csv",
+          "metadata_sha256": "cff6d5219e8a556517e4a6f4155744a9d065ef64c003e147a0147b9c491c5172",
+          "manifest": "manifests/e1_4_shortcuts/full_eval.csv",
+          "manifest_sha256": "35c8bb74cade837bf59e911c4e33f715670ef4193fa0a826db5a7c4e20f58507",
+          "sample_sha256": {
+            "0": "e0184274560f152adddc949081c627ae959bbdcebeff18910efe3ca4ed736952",
+            "1": "49990b0fdf2989d2d393facd8bc1cb029be321dadaaf47eb68734a36107e69bf",
+            "2": "8677b3ba0bf73b48b7744e245f7523461b92d2421eb454b545506d125c21503e",
+            "3": "07ce4bbef4ca7aa6c4de3abe2681a7180842d04ef472711499c81f6663d16061",
+            "4": "b218d540e658613147ad4e0009f9295d19d92d6c8c8cc73ad04231050501ee51"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        },
+        "speech_only": {
+          "counts": {
+            "total": 71237,
+            "bonafide": 7355,
+            "spoof": 63882
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/speech_only/eval",
+          "metadata": "data/derived/e1_4_shortcuts/speech_only/eval/metadata_eval.csv",
+          "metadata_sha256": "04988aca312e3ecb9fe5e131b7ec8c8990f282bc02824ef4654603f3cc253e96",
+          "manifest": "manifests/e1_4_shortcuts/speech_only_eval.csv",
+          "manifest_sha256": "d2c1b165b0e307c870e502c899e31f7505bb2934009f1c0f1b709b2921057bb9",
+          "sample_sha256": {
+            "0": "3f5a34814c0d734be1e0735e8b6bcb1158d2e388a859196595796b8c20e0d59d",
+            "1": "e116126f13447e7c4e15466cd3a1324d3bb593d4ad6b4fc35451376f4088129c",
+            "2": "8c75bfad0b7269ce0cd9f3c4dc48474b64e2d7f5fc90a230a1d8e238280414ca",
+            "3": "0dd87f8c10169f67b9f0994c94f47cd14c74cb75668b140580db7927d9b6d703",
+            "4": "e6864d58209698caf2699bc3de114ad76ce3c53611c9ba7096328e845e419f9c"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        },
+        "nonspeech_only": {
+          "counts": {
+            "total": 71237,
+            "bonafide": 7355,
+            "spoof": 63882
+          },
+          "images_dir": "data/derived/e1_4_shortcuts/nonspeech_only/eval",
+          "metadata": "data/derived/e1_4_shortcuts/nonspeech_only/eval/metadata_eval.csv",
+          "metadata_sha256": "6b62bb31659ad6d60a5e68bc6d2f42e56bc956c0acde48e6d9c1b4b288211367",
+          "manifest": "manifests/e1_4_shortcuts/nonspeech_only_eval.csv",
+          "manifest_sha256": "4e5112a44e0378f40dff07a5c37280383289921008f33e577226ed0971eaef4e",
+          "sample_sha256": {
+            "0": "89288fa6d00bde9299457c8756e81438e4b12ed58296440c98bc65cf189bc990",
+            "1": "fe72fde933ff424b4d8bfc0a2034820d400e391fa90e1f473b2dfac47b50492a",
+            "2": "cd7850d0144cf34bddac2d5af1ff85fb328e072e4d8481df3a97ce54985ba4af",
+            "3": "761795cbc034b6b36e6364784aa2b2c9085ba7b65a2e54d09b695b577c3d702d",
+            "4": "79f80dde8e51c2f2806b5df3628ab6fc7c4941daec1c8b1dd93886269da5a6f2"
+          },
+          "determinism": {
+            "checked": 1,
+            "matched": 1,
+            "details": [
+              {
+                "file_index": 0,
+                "identical": true
+              }
+            ]
+          }
+        }
+      },
+      "control_parity": {
+        "checked": 25,
+        "matched": 25,
+        "mismatched": 0,
+        "missing_reference": 0,
+        "mismatch_examples": [],
+        "reference_root": "data/dataset_img/eval"
+      }
+    }
+  },
+  "elapsed_seconds": 3078.26
+}

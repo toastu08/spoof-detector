@@ -5,10 +5,10 @@ Prioritized research roadmap for the audio spoof detection project.
 Read [`AGENTS.md`](./AGENTS.md) first. It contains the operating rules, verified
 current state, and hard guardrails. This document assumes those rules.
 
-Last updated: 2026-11-28.
+Last updated: 2026-12-02.
 
-**Current status (2026-11-28):** Phase 0 (E0.1–E0.5) is complete, and Phase 1 has
-started with E1.1 and E1.2 complete. The 10,080-clip training subset is
+**Current status (2026-12-02):** Phase 0 (E0.1–E0.5) is complete, and Phase 1 has
+started with E1.1, E1.2 and E1.4 complete. The 10,080-clip training subset is
 reconstructed at `data/derived/train_seed42/` with manifest
 `manifests/train_seed42.csv`; the evaluation harness scores full dev/eval
 reproducibly; the two-checkpoint baseline is frozen at
@@ -21,7 +21,14 @@ bands but that mel warping is not required for baseline-like in-domain performan
 scaling and PNG encoding over the fixed mel128 representation and found that
 colormap, contrast normalisation and PNG encoding are all largely irrelevant, while
 orientation is a small colormap-dependent interaction (`reports/phase1/e1_2_rendering/README.md`).
-E1.4 is the next priority.
+E1.4 tested silence/noise, duration and metadata controls and found that speech and
+non-speech content are complementary: the full image is best (eval EER 11.41%),
+speech-only 14.18% and non-speech-only 16.32% (AUC 0.911, above the pre-registered
+0.70 above-chance flag), while duration-only is at chance, `system_id` is a perfect
+metadata ceiling invisible to the image model, and trimming silence flips 79% of
+eval bonafide (confounded by digital-zero re-padding). No single component is a
+proven shortcut; non-speech is a strong complementary cue and shortcut risk
+(`reports/phase1/e1_4_shortcuts/README.md`). E2.1 is the next priority.
 
 ---
 
@@ -358,6 +365,11 @@ Pre-registration:
 
 ### E1.4 Is the model using spoofing cues or shortcuts?
 
+**Status: complete (2026-12-02).** Report:
+[`reports/phase1/e1_4_shortcuts/README.md`](reports/phase1/e1_4_shortcuts/README.md).
+Pre-registration:
+[`reports/phase1/e1_4_shortcuts/PREREGISTRATION.md`](reports/phase1/e1_4_shortcuts/PREREGISTRATION.md).
+
 - **Question:** Can the model detect spoofing from silence, noise, duration, or
   metadata alone?
 - **Method:** Train control probes on: silence-only segments, noise-only
@@ -368,6 +380,24 @@ Pre-registration:
   control probe reaches a materially non-trivial AUC, the baseline result is
   contaminated and must be reported with that caveat.
 - **Artifact:** `reports/phase1/e1_4_shortcuts/` with control-probe results.
+- **Result:** Three image conditions (`full`, `speech_only`, `nonspeech_only`)
+  over the fixed `mel128` representation, three feature probes (`duration_only`,
+  `metadata_system_id`, `metadata_speaker_id`) and a bonafide silence-trim
+  attribution. Seed 42, 10,080-clip manifest, dev (A01–A06, 24,844) for early
+  stopping, eval (A07–A19, 71,237) as the clean estimate; EER/AUC threshold-free.
+  Eval EER / AUC: `full` 11.41% / 0.9536 (exact reproduction of E1.1 `mel128` and
+  E1.2 `magma_flip`), `speech_only` 14.18% / 0.9326, `nonspeech_only` 16.32% /
+  0.9113. Speech and non-speech are **complementary**: per-attack they trade off
+  (non-speech wins A10/A12/A13; speech collapses on A18; non-speech on A19).
+  Non-speech alone clears the pre-registered above-chance bar (AUC 0.911 ≥ 0.70)
+  but does not replace the full model, so it is recorded as a strong
+  **complementary cue and shortcut *risk***, not a proven shortcut; the deviation
+  from the binary pre-registered label is logged in the report. The class-
+  correlated silence fraction is the mechanism (eval speech-fraction 0.431
+  bonafide vs 0.567 spoof). `duration_only` is at/below chance (AUC 0.386);
+  `system_id` is a perfect ceiling (AUC 1.000) invisible to the image model;
+  `speaker_id` leaks nothing (AUC 0.500). Trimming silence flips 79% of eval
+  bonafide to spoof, confounded by digital-zero re-padding. Single seed.
 
 ### E1.5 How sensitive is the model to duration and padding?
 
@@ -570,18 +600,17 @@ safe to expose.
 
 ## 10. Prioritized next actions
 
-E0.1–E0.5, E1.1 and E1.2 are complete, so Phase 0 is closed and Phase 1 is underway.
-The remaining prioritized actions are:
+E0.1–E0.5, E1.1, E1.2 and E1.4 are complete, so Phase 0 is closed and Phase 1 is
+underway. The remaining prioritized actions are:
 
 | Priority | Experiment | Reason |
 |---:|---|---|
-| 1 | E1.4 | Cheapest high-information test: is the baseline using shortcuts? E1.1 could not test this; E1.2 ruled out colormap/contrast/encoding shortcuts but not silence/noise/duration. |
-| 2 | E2.1 | Establishes the domain gap before investing in scaling |
-| 3 | E1.3 | Tests whether unfreezing is worth the compute |
-| 4 | E3.1 | Guides the data-vs-architecture decision |
-| 5 | E2.5 | Required before the app can report honest confidence; E1.1 and E1.2 both found `FPR@0.5` is dominated by score shift |
+| 1 | E2.1 | Establishes the domain gap before investing in scaling; now also the cleanest test of whether E1.4's in-domain silence cue survives a corpus/channel shift |
+| 2 | E1.3 | Tests whether unfreezing is worth the compute |
+| 3 | E3.1 | Guides the data-vs-architecture decision |
+| 4 | E2.5 | Required before the app can report honest confidence; E1.1, E1.2 and E1.4 all found `FPR@0.5` is dominated by score shift |
 
-Two cheap follow-ups are not new experiment IDs — multi-seed replications to put
+Three cheap follow-ups are not new experiment IDs — multi-seed replications to put
 error bars on the single-seed differences:
 
 1. E1.1: replicate `mel128`, `mel256`, `linear_stft` and `randproj128` with 3
@@ -589,6 +618,9 @@ error bars on the single-seed differences:
 2. E1.2: replicate `magma_flip`, `viridis_flip`, `viridis_noflip` and
    `gray_noflip` with 3 extra seeds to resolve the orientation interaction (the
    makefile already accepts `E1_2_SEEDS`).
+3. E1.4: replicate `full`, `speech_only` and `nonspeech_only` with 3 extra seeds,
+   and add the cleaner natural-noise silence ablation and a speech-fraction-matched
+   evaluation.
 
 Do not start a lower-priority experiment while a higher-priority gate item is
 unresolved, unless the user explicitly reprioritizes.

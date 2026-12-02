@@ -1,0 +1,86 @@
+{
+  "experiment": "E1.4",
+  "generated_at_utc": "2026-12-01T00:41:28+00:00",
+  "command": "'/home/toastu/Research/Spoof Detection/.venv/bin/python' scripts/train_e1_4_probes.py --conditions full speech_only nonspeech_only --feature-probes duration_only metadata_system_id metadata_speaker_id --seeds 42 --image-root data/derived/e1_4_shortcuts --checkpoint-root Models/Iteration1/e_1_4",
+  "condition": "metadata_speaker_id",
+  "feature_payload": {
+    "condition": "metadata_speaker_id",
+    "kind": "feature_probe",
+    "model": "logistic regression (nn.Linear(d, 1) + BCE)",
+    "description": "one-hot speaker identity",
+    "feature": "metadata_speaker_id",
+    "standardization": "z-score using train statistics",
+    "selection": "best full-dev BCE loss"
+  },
+  "training": {
+    "seed": 42,
+    "learning_rate": 0.01,
+    "max_epochs": 2000,
+    "patience": 200,
+    "loss": "BCEWithLogitsLoss (unweighted)",
+    "optimizer": "Adam",
+    "selection": "best full-dev BCE loss",
+    "standardization": "z-score using train statistics"
+  },
+  "data": {
+    "train_rows": 10080,
+    "dev_rows": 24844,
+    "feature_dim": 20,
+    "speaker_categories": [
+      "LA_0079",
+      "LA_0080",
+      "LA_0081",
+      "LA_0082",
+      "LA_0083",
+      "LA_0084",
+      "LA_0085",
+      "LA_0086",
+      "LA_0087",
+      "LA_0088",
+      "LA_0089",
+      "LA_0090",
+      "LA_0091",
+      "LA_0092",
+      "LA_0093",
+      "LA_0094",
+      "LA_0095",
+      "LA_0096",
+      "LA_0097",
+      "LA_0098"
+    ]
+  },
+  "result": {
+    "checkpoint": "/home/toastu/Research/Spoof Detection/Models/Iteration1/e_1_4/metadata_speaker_id/seed42/feature_probe.pth",
+    "checkpoint_sha256": "8f43e3eac7f11e2b15b5d0e8af83bdb46f473649fdfd052e12ef2437a8583485",
+    "best_epoch": 529,
+    "best_dev_loss": 0.44266337156295776,
+    "best_dev_eer": 0.5,
+    "best_dev_auc": 0.5
+  },
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Linux-7.2.9-201.fc44.x86_64-x86_64-with-glibc2.43",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "librosa": "1.0.0",
+    "matplotlib": "3.11.2",
+    "cuda_available": true,
+    "cudnn_version": 92600,
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "git": {
+    "commit": "3e1730a31156048bde80d2d93f365a4bc1a4d797",
+    "dirty": true,
+    "status_porcelain": [
+      "?? Models/Iteration1/e_1_4/duration_only/",
+      "?? Models/Iteration1/e_1_4/full/",
+      "?? Models/Iteration1/e_1_4/metadata_system_id/",
+      "?? Models/Iteration1/e_1_4/nonspeech_only/",
+      "?? Models/Iteration1/e_1_4/speech_only/",
+      "?? reports/phase1/e1_4_shortcuts/export_manifest.json"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # E1.4 shortcut probes (Iteration 1, nested experiment)
 
-**Status:** prepared (2026-11-28); results pending. Report:
+**Status:** complete (2026-12-02). Report:
 [`reports/phase1/e1_4_shortcuts/README.md`](../../reports/phase1/e1_4_shortcuts/README.md).
 Pre-registration:
 [`reports/phase1/e1_4_shortcuts/PREREGISTRATION.md`](../../reports/phase1/e1_4_shortcuts/PREREGISTRATION.md).
@@ -83,18 +83,54 @@ unexpected key lists are empty. Feature-probe checkpoints are plain dicts
 
 ## Evaluation table
 
-<!-- TODO: fill after `make e1-4` runs. Use the G4 contract below. -->
-
 EER/AUC are threshold-free. Eval is the clean estimate (A07–A19); dev is the
-model-selection split (A01–A06). Fixed `p >= 0.5` columns are descriptive.
+model-selection split (A01–A06). Fixed `p >= 0.5` columns are descriptive. Git
+commit at export `3e1730a31156048bde80d2d93f365a4bc1a4d797` (clean at export;
+training tree dirty with untracked E1.4 artifacts).
+
+Image conditions (frozen ImageNet ResNet18 + fresh 65,793-parameter head):
 
 | Condition | Split | Attack subset | Threshold | Samples (bonafide/spoof) | EER | AUC |
 |---|---|---|---|---|---:|---:|
-| _pending_ | | | | | | |
+| `full` | dev | A01–A06 | threshold-free | 24,844 (2,548/22,296) | 5.68% | 0.9876 |
+| `full` | eval | A07–A19 | threshold-free | 71,237 (7,355/63,882) | 11.41% | 0.9536 |
+| `speech_only` | dev | A01–A06 | threshold-free | 24,844 (2,548/22,296) | 7.80% | 0.9765 |
+| `speech_only` | eval | A07–A19 | threshold-free | 71,237 (7,355/63,882) | 14.18% | 0.9326 |
+| `nonspeech_only` | dev | A01–A06 | threshold-free | 24,844 (2,548/22,296) | 13.61% | 0.9391 |
+| `nonspeech_only` | eval | A07–A19 | threshold-free | 71,237 (7,355/63,882) | 16.32% | 0.9113 |
+
+`full` reproduces E1.1 `mel128` / E1.2 `magma_flip` exactly (eval 11.41% / 0.9536;
+dev 5.68% / 0.9876). All three ran to the 20-epoch budget (`full`/`nonspeech_only`
+best epoch 20, `speech_only` epoch 19).
+
+Feature probes:
+
+| Probe | Split | n | EER | AUC |
+|---|---|---:|---:|---:|
+| `duration_only` | dev | 24,844 | 51.84% | 0.4674 |
+| `duration_only` | eval | 71,237 | 58.04% | 0.3856 |
+| `metadata_system_id` | dev / eval | 24,844 / 71,237 | 0.00% | 1.0000 |
+| `metadata_speaker_id` | dev / eval | 24,844 / 71,237 | 50.00% | 0.5000 |
+
+Silence-trim attribution (frozen unweighted baseline, 9,903 bonafide):
+original mean score 0.233 → trimmed 0.928; median Δ +0.802; 78.4% flip to spoof
+(79.2% eval / 76.3% dev). Confounded by digital-zero re-padding (see README).
+
+## Verdict
+
+No single image component gives away the label: `full` > `speech_only` >
+`nonspeech_only` on aggregate, and per-attack the two masked conditions trade
+off. Non-speech alone is nonetheless above chance (AUC 0.911, clearing the
+pre-registered 0.70 flag), so it is recorded as a **strong complementary cue and
+a shortcut risk**, not a proven shortcut. The silence-fraction gap (eval 0.431
+bonafide vs 0.567 spoof) is the visible mechanism; duration alone is at/below
+chance; `system_id` is a perfect ceiling invisible to the image model.
 
 ## Known limitations
 
-See `reports/phase1/e1_4_shortcuts/PREREGISTRATION.md` "Limitations stated up
-front": single seed, energy-heuristic segmentation, feature probes are a
-different model class, dev is a model-selection split, one corpus only, and the
-E1.4 images are outside `make audit-data`'s current scope.
+Single seed; the control probes measure sufficiency, not usage; the silence-trim
+attribution is confounded by digital-zero re-padding; the speech/non-speech split
+is a 30 dB energy heuristic; all three image probes hit the 20-epoch budget; one
+corpus only; feature probes are a different model class; the E1.4 images are
+outside `make audit-data`'s current scope. Full discussion in
+`reports/phase1/e1_4_shortcuts/README.md`.

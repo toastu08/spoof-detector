@@ -1,0 +1,19 @@
+{
+  "experiment": "E1.4",
+  "checkpoint": "/home/toastu/Research/Spoof Detection/Models/Iteration1/best_audio_spoof_model_unweighted.pth",
+  "checkpoint_sha256": "abf8d9c9169d363bf9e9076b61689056a78d814c95de9634aea9acf96afc54d8",
+  "n_clips": 9903,
+  "splits": [
+    "dev",
+    "eval"
+  ],
+  "original_mean": 0.2332600814441799,
+  "trimmed_mean": 0.9276099671599073,
+  "delta_mean": 0.6943498857157274,
+  "delta_median": 0.8024575114250183,
+  "delta_min": -0.8328320160508156,
+  "delta_max": 0.9992276059347205,
+  "n_flipped": 7769,
+  "n_originally_spoof": 1718,
+  "n_originally_bonafide": 8185
+}
