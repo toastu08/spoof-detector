@@ -899,9 +899,10 @@ make e1-4-summarize   # regenerates summary.csv, per_attack_eer.csv, feature_pro
 make e1-4-trim        # frozen-baseline bonafide silence-trimmed attribution
 
 # E2.1 cross-dataset evaluation — corpus #1: ASVspoof 2021 LA
-# build manifest -> score both frozen checkpoints -> per-codec/subset breakdowns
+# transcode -> build manifest -> score both frozen checkpoints -> breakdowns
 make e2-1
 # individual stages
+make e2-1-transcode    # -> data/derived/e2_1_la2021/flac/ (lossless ffmpeg re-encode)
 make e2-1-manifest     # -> manifests/e2_1_asvspoof2021_la.csv
 make e2-1-evaluate     # -> reports/phase2/e2_1_cross_dataset/runs/asvspoof2021_la/<ckpt>/
 make e2-1-summarize    # -> e2_1_la2021_{summary,per_attack}.csv + RESULTS.md

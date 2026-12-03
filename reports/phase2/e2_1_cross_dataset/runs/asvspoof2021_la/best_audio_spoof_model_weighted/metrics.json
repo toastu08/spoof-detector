@@ -1,0 +1,957 @@
+{
+  "experiment": "E2.1",
+  "title": "E2.1 ASVspoof 2021 LA cross-dataset",
+  "frontend": null,
+  "generated_at_utc": "2026-12-03T20:51:59.345025+00:00",
+  "command": "'/home/toastu/Research/Spoof Detection/.venv/bin/python' -m spoof_detection.evaluate --checkpoint Models/Iteration1/best_audio_spoof_model_unweighted.pth --checkpoint Models/Iteration1/best_audio_spoof_model_weighted.pth --manifest manifests/e2_1_asvspoof2021_la.csv --source audio --split-name asvspoof2021_la_eval --output-root reports/phase2/e2_1_cross_dataset/runs/asvspoof2021_la --experiment-id E2.1 --title 'E2.1 ASVspoof 2021 LA cross-dataset'",
+  "checkpoint": {
+    "path": "Models/Iteration1/best_audio_spoof_model_weighted.pth",
+    "sha256": "214e2c813c4f48602ddf124590daf20a008f18385a5339029736a6c16837eb93",
+    "state_dict_keys": 124,
+    "remapped_keys": 124,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "total_parameters": 11242305,
+    "backbone_parameters": 11176512,
+    "head_parameters": 65793,
+    "head_state_sha256": "48c383336ddd257763adbbf00c94bd0a9047f4597375b7dfa3f683cf9422382a",
+    "head_last_bias": -0.5001046657562256,
+    "batch_norm_steps": [
+      6930
+    ]
+  },
+  "inference": {
+    "source": "audio",
+    "batch_size": 64,
+    "num_workers": 4,
+    "device": "cuda",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true
+  },
+  "preprocessing": {
+    "version": "mel128-magma-4s-v1",
+    "sample_rate": 16000,
+    "target_seconds": 4,
+    "target_length": 64000,
+    "n_mels": 128,
+    "colormap": "magma",
+    "power_to_db_ref": "np.max",
+    "resize": [
+      224,
+      224
+    ],
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "thresholds": {
+    "fixed_0.5": 0.5,
+    "dev_eer": null,
+    "selected_on": null,
+    "source": "none",
+    "policy": "Only the dev EER threshold is selected on data. EER thresholds reported for other splits are descriptive DET points, not operating thresholds."
+  },
+  "partial": false,
+  "limit": null,
+  "sample_selection": "all records",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Linux-7.2.9-201.fc44.x86_64-x86_64-with-glibc2.43",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "librosa": "1.0.0",
+    "matplotlib": "3.11.2",
+    "cuda_available": true,
+    "cudnn_version": 92600,
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "git": {
+    "commit": "5b38815c8e248f94ea1db739bb594706e7b93f79",
+    "dirty": true,
+    "status_porcelain": [
+      "M AGENTS.md",
+      " M makefile",
+      " M reports/phase2/e2_1_cross_dataset/E2.1_PROGRESS.md",
+      " M reports/phase2/e2_1_cross_dataset/PREREGISTRATION.md",
+      "?? scripts/e2_1_transcode_la2021.py"
+    ]
+  },
+  "splits": {
+    "asvspoof2021_la_eval": {
+      "provenance": {
+        "dataset": "external manifest",
+        "split": "asvspoof2021_la_eval",
+        "source": "audio",
+        "manifest_path": "manifests/e2_1_asvspoof2021_la.csv",
+        "manifest_sha256": "8bce8fc086f9120816cd5cb871e9176d6d80300f4cedaf78a0621c12946fb447",
+        "manifest_base_dir": ".",
+        "manifest_rows": 181566
+      },
+      "attack_subset": "A07-A19",
+      "metrics": {
+        "sample_counts": {
+          "total": 181566,
+          "bonafide": 18452,
+          "spoof": 163114
+        },
+        "attack_ids": [
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18",
+          "A19"
+        ],
+        "speaker_count": 67,
+        "score_summary": {
+          "min": 2.823800969053991e-06,
+          "max": 1.0,
+          "mean": 0.9197989461842461
+        },
+        "eer": 0.25178775885407645,
+        "eer_threshold_descriptive": 0.9959110021591187,
+        "auc": 0.8248210800508841,
+        "calibration": {
+          "brier": 0.08917884853592367,
+          "ece": 0.0794590221130759,
+          "n_bins": 10,
+          "bins": [
+            {
+              "bin": 0,
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 4972,
+              "mean_score": 0.03450423475544896,
+              "spoof_rate": 0.34251810136765887
+            },
+            {
+              "bin": 1,
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 2238,
+              "mean_score": 0.14813409650813159,
+              "spoof_rate": 0.5862377122430742
+            },
+            {
+              "bin": 2,
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 1829,
+              "mean_score": 0.24925503525791304,
+              "spoof_rate": 0.6462547840349918
+            },
+            {
+              "bin": 3,
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 1831,
+              "mean_score": 0.35102710549392574,
+              "spoof_rate": 0.7356635718186784
+            },
+            {
+              "bin": 4,
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 1876,
+              "mean_score": 0.4493291353556647,
+              "spoof_rate": 0.7340085287846482
+            },
+            {
+              "bin": 5,
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 2128,
+              "mean_score": 0.5515387752058363,
+              "spoof_rate": 0.7448308270676691
+            },
+            {
+              "bin": 6,
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 2505,
+              "mean_score": 0.6512276845301934,
+              "spoof_rate": 0.7592814371257485
+            },
+            {
+              "bin": 7,
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 3252,
+              "mean_score": 0.7527493089804057,
+              "spoof_rate": 0.7865928659286593
+            },
+            {
+              "bin": 8,
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 5402,
+              "mean_score": 0.8560179084793191,
+              "spoof_rate": 0.7786005183265458
+            },
+            {
+              "bin": 9,
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 155533,
+              "mean_score": 0.994531240279108,
+              "spoof_rate": 0.9383346299499141
+            }
+          ]
+        },
+        "threshold_metrics": {
+          "fixed_0.5": {
+            "threshold": 0.5,
+            "accuracy": 0.8923366709626251,
+            "balanced_accuracy": 0.6366267446417424,
+            "bonafide_recall": 0.31568393670062866,
+            "spoof_recall": 0.9575695525828561,
+            "false_positive_rate": 0.6843160632993713,
+            "false_negative_rate": 0.042430447417143836,
+            "precision": 0.9252043596730245,
+            "confusion": {
+              "tp": 156193,
+              "tn": 5825,
+              "fp": 12627,
+              "fn": 6921
+            },
+            "n": 181566
+          }
+        },
+        "per_attack": {
+          "A07": {
+            "n_spoof": 12544,
+            "n_bonafide": 18452,
+            "eer": 0.1320167577653216,
+            "auc": 0.9386822702318923,
+            "eer_threshold_descriptive": 0.9995717406272888
+          },
+          "A08": {
+            "n_spoof": 12565,
+            "n_bonafide": 18452,
+            "eer": 0.1867988583795221,
+            "auc": 0.8925925723847095,
+            "eer_threshold_descriptive": 0.9986238479614258
+          },
+          "A09": {
+            "n_spoof": 12432,
+            "n_bonafide": 18452,
+            "eer": 0.10898919866104995,
+            "auc": 0.9556876291918563,
+            "eer_threshold_descriptive": 0.9997640252113342
+          },
+          "A10": {
+            "n_spoof": 12649,
+            "n_bonafide": 18452,
+            "eer": 0.20587580861622629,
+            "auc": 0.8725779388209773,
+            "eer_threshold_descriptive": 0.9981017708778381
+          },
+          "A11": {
+            "n_spoof": 12572,
+            "n_bonafide": 18452,
+            "eer": 0.1671937470217073,
+            "auc": 0.9115096243556042,
+            "eer_threshold_descriptive": 0.9990912675857544
+          },
+          "A12": {
+            "n_spoof": 12488,
+            "n_bonafide": 18452,
+            "eer": 0.1994810313804135,
+            "auc": 0.8796680343153273,
+            "eer_threshold_descriptive": 0.9982825517654419
+          },
+          "A13": {
+            "n_spoof": 12663,
+            "n_bonafide": 18452,
+            "eer": 0.2286059585733447,
+            "auc": 0.8507042756001733,
+            "eer_threshold_descriptive": 0.9971377849578857
+          },
+          "A14": {
+            "n_spoof": 12558,
+            "n_bonafide": 18452,
+            "eer": 0.18642234478151876,
+            "auc": 0.8958263723524235,
+            "eer_threshold_descriptive": 0.9986306428909302
+          },
+          "A15": {
+            "n_spoof": 12467,
+            "n_bonafide": 18452,
+            "eer": 0.2015610589802298,
+            "auc": 0.881241913292323,
+            "eer_threshold_descriptive": 0.9982283711433411
+          },
+          "A16": {
+            "n_spoof": 12740,
+            "n_bonafide": 18452,
+            "eer": 0.22416248395004085,
+            "auc": 0.8551901071505993,
+            "eer_threshold_descriptive": 0.9973457455635071
+          },
+          "A17": {
+            "n_spoof": 12516,
+            "n_bonafide": 18452,
+            "eer": 0.4811421956526905,
+            "auc": 0.5448370850107007,
+            "eer_threshold_descriptive": 0.9354987740516663
+          },
+          "A18": {
+            "n_spoof": 12404,
+            "n_bonafide": 18452,
+            "eer": 0.42824760625947184,
+            "auc": 0.6227349870984885,
+            "eer_threshold_descriptive": 0.9646587371826172
+          },
+          "A19": {
+            "n_spoof": 12516,
+            "n_bonafide": 18452,
+            "eer": 0.4268924850546384,
+            "auc": 0.6183335536453075,
+            "eer_threshold_descriptive": 0.9652029871940613
+          }
+        },
+        "per_speaker": {
+          "LA_0001": {
+            "n_spoof": 5257,
+            "n_bonafide": 525,
+            "eer": 0.24193392936402258,
+            "auc": 0.8282692464469144,
+            "eer_threshold_descriptive": 0.9967142343521118,
+            "spoof_recall_at_0.5": 0.9670914970515503,
+            "bonafide_recall_at_0.5": 0.30857142857142855
+          },
+          "LA_0002": {
+            "n_spoof": 3864,
+            "n_bonafide": 406,
+            "eer": 0.251392161062326,
+            "auc": 0.812596890330345,
+            "eer_threshold_descriptive": 0.9990170001983643,
+            "spoof_recall_at_0.5": 0.9642857142857143,
+            "bonafide_recall_at_0.5": 0.21921182266009853
+          },
+          "LA_0003": {
+            "n_spoof": 6055,
+            "n_bonafide": 686,
+            "eer": 0.2404110281602319,
+            "auc": 0.8320850175625282,
+            "eer_threshold_descriptive": 0.9982913136482239,
+            "spoof_recall_at_0.5": 0.9641618497109826,
+            "bonafide_recall_at_0.5": 0.3075801749271137
+          },
+          "LA_0004": {
+            "n_spoof": 2912,
+            "n_bonafide": 273,
+            "eer": 0.2848557692307692,
+            "auc": 0.7936352795556092,
+            "eer_threshold_descriptive": 0.9965440630912781,
+            "spoof_recall_at_0.5": 0.9491758241758241,
+            "bonafide_recall_at_0.5": 0.3333333333333333
+          },
+          "LA_0005": {
+            "n_spoof": 3885,
+            "n_bonafide": 427,
+            "eer": 0.22955461316117054,
+            "auc": 0.8577278851283535,
+            "eer_threshold_descriptive": 0.9950758814811707,
+            "spoof_recall_at_0.5": 0.9624195624195624,
+            "bonafide_recall_at_0.5": 0.36065573770491804
+          },
+          "LA_0006": {
+            "n_spoof": 1267,
+            "n_bonafide": 112,
+            "eer": 0.2320935280189424,
+            "auc": 0.8438451347389785,
+            "eer_threshold_descriptive": 0.9941615462303162,
+            "spoof_recall_at_0.5": 0.9565903709550119,
+            "bonafide_recall_at_0.5": 0.3482142857142857
+          },
+          "LA_0007": {
+            "n_spoof": 2604,
+            "n_bonafide": 280,
+            "eer": 0.23926651305683566,
+            "auc": 0.8352232828615317,
+            "eer_threshold_descriptive": 0.9950579404830933,
+            "spoof_recall_at_0.5": 0.9550691244239631,
+            "bonafide_recall_at_0.5": 0.32857142857142857
+          },
+          "LA_0008": {
+            "n_spoof": 2877,
+            "n_bonafide": 273,
+            "eer": 0.2857142857142857,
+            "auc": 0.7994031226565116,
+            "eer_threshold_descriptive": 0.9957324862480164,
+            "spoof_recall_at_0.5": 0.9499478623566214,
+            "bonafide_recall_at_0.5": 0.32967032967032966
+          },
+          "LA_0009": {
+            "n_spoof": 2254,
+            "n_bonafide": 231,
+            "eer": 0.2684049904546799,
+            "auc": 0.8161479159704537,
+            "eer_threshold_descriptive": 0.9973180890083313,
+            "spoof_recall_at_0.5": 0.9609582963620231,
+            "bonafide_recall_at_0.5": 0.30735930735930733
+          },
+          "LA_0010": {
+            "n_spoof": 3031,
+            "n_bonafide": 266,
+            "eer": 0.2484415426557155,
+            "auc": 0.8288382205927223,
+            "eer_threshold_descriptive": 0.9928687214851379,
+            "spoof_recall_at_0.5": 0.9419333553282745,
+            "bonafide_recall_at_0.5": 0.34210526315789475
+          },
+          "LA_0011": {
+            "n_spoof": 5201,
+            "n_bonafide": 490,
+            "eer": 0.2425591232455297,
+            "auc": 0.8314678495893647,
+            "eer_threshold_descriptive": 0.9932307004928589,
+            "spoof_recall_at_0.5": 0.9513555085560469,
+            "bonafide_recall_at_0.5": 0.3122448979591837
+          },
+          "LA_0012": {
+            "n_spoof": 1211,
+            "n_bonafide": 84,
+            "eer": 0.2735686760253234,
+            "auc": 0.8168131414415477,
+            "eer_threshold_descriptive": 0.9983319640159607,
+            "spoof_recall_at_0.5": 0.9562345169281585,
+            "bonafide_recall_at_0.5": 0.32142857142857145
+          },
+          "LA_0013": {
+            "n_spoof": 6097,
+            "n_bonafide": 574,
+            "eer": 0.25437140216899956,
+            "auc": 0.8178896744214753,
+            "eer_threshold_descriptive": 0.9978553652763367,
+            "spoof_recall_at_0.5": 0.9694931933737904,
+            "bonafide_recall_at_0.5": 0.30313588850174217
+          },
+          "LA_0014": {
+            "n_spoof": 4921,
+            "n_bonafide": 532,
+            "eer": 0.25749339565129037,
+            "auc": 0.8161055580426376,
+            "eer_threshold_descriptive": 0.9976917505264282,
+            "spoof_recall_at_0.5": 0.9605771184718553,
+            "bonafide_recall_at_0.5": 0.2819548872180451
+          },
+          "LA_0015": {
+            "n_spoof": 2457,
+            "n_bonafide": 315,
+            "eer": 0.2571835571835572,
+            "auc": 0.8241125130014019,
+            "eer_threshold_descriptive": 0.9962452054023743,
+            "spoof_recall_at_0.5": 0.9584859584859585,
+            "bonafide_recall_at_0.5": 0.326984126984127
+          },
+          "LA_0016": {
+            "n_spoof": 2821,
+            "n_bonafide": 336,
+            "eer": 0.29152634999409194,
+            "auc": 0.7999210850593339,
+            "eer_threshold_descriptive": 0.9962523579597473,
+            "spoof_recall_at_0.5": 0.9542715349166963,
+            "bonafide_recall_at_0.5": 0.35714285714285715
+          },
+          "LA_0017": {
+            "n_spoof": 2828,
+            "n_bonafide": 266,
+            "eer": 0.22558252065808082,
+            "auc": 0.8344827769565356,
+            "eer_threshold_descriptive": 0.992798924446106,
+            "spoof_recall_at_0.5": 0.9561527581329562,
+            "bonafide_recall_at_0.5": 0.31954887218045114
+          },
+          "LA_0018": {
+            "n_spoof": 6580,
+            "n_bonafide": 714,
+            "eer": 0.24634960367125575,
+            "auc": 0.8346709960579977,
+            "eer_threshold_descriptive": 0.9983721375465393,
+            "spoof_recall_at_0.5": 0.9642857142857143,
+            "bonafide_recall_at_0.5": 0.2927170868347339
+          },
+          "LA_0019": {
+            "n_spoof": 2884,
+            "n_bonafide": 301,
+            "eer": 0.22259942586201337,
+            "auc": 0.8419323475608351,
+            "eer_threshold_descriptive": 0.9876840710639954,
+            "spoof_recall_at_0.5": 0.9518030513176144,
+            "bonafide_recall_at_0.5": 0.2956810631229236
+          },
+          "LA_0020": {
+            "n_spoof": 2023,
+            "n_bonafide": 231,
+            "eer": 0.25109723033598463,
+            "auc": 0.828091664473276,
+            "eer_threshold_descriptive": 0.9967104196548462,
+            "spoof_recall_at_0.5": 0.9515570934256056,
+            "bonafide_recall_at_0.5": 0.2727272727272727
+          },
+          "LA_0021": {
+            "n_spoof": 5145,
+            "n_bonafide": 490,
+            "eer": 0.2224975704567541,
+            "auc": 0.8625421947204538,
+            "eer_threshold_descriptive": 0.9938335418701172,
+            "spoof_recall_at_0.5": 0.9704567541302235,
+            "bonafide_recall_at_0.5": 0.3795918367346939
+          },
+          "LA_0022": {
+            "n_spoof": 2793,
+            "n_bonafide": 245,
+            "eer": 0.22921589688506983,
+            "auc": 0.8628612347194516,
+            "eer_threshold_descriptive": 0.9913559556007385,
+            "spoof_recall_at_0.5": 0.9520229144289295,
+            "bonafide_recall_at_0.5": 0.363265306122449
+          },
+          "LA_0023": {
+            "n_spoof": 4634,
+            "n_bonafide": 434,
+            "eer": 0.24829103262004537,
+            "auc": 0.8391537006577312,
+            "eer_threshold_descriptive": 0.9981576800346375,
+            "spoof_recall_at_0.5": 0.9624514458351316,
+            "bonafide_recall_at_0.5": 0.2880184331797235
+          },
+          "LA_0024": {
+            "n_spoof": 2184,
+            "n_bonafide": 259,
+            "eer": 0.2434164934164934,
+            "auc": 0.8440580494151922,
+            "eer_threshold_descriptive": 0.9891154766082764,
+            "spoof_recall_at_0.5": 0.9542124542124543,
+            "bonafide_recall_at_0.5": 0.3359073359073359
+          },
+          "LA_0025": {
+            "n_spoof": 1323,
+            "n_bonafide": 112,
+            "eer": 0.21334089191232047,
+            "auc": 0.8853120613324695,
+            "eer_threshold_descriptive": 0.9869142174720764,
+            "spoof_recall_at_0.5": 0.9644746787603931,
+            "bonafide_recall_at_0.5": 0.4017857142857143
+          },
+          "LA_0026": {
+            "n_spoof": 4998,
+            "n_bonafide": 504,
+            "eer": 0.27385954381752703,
+            "auc": 0.8034054891797989,
+            "eer_threshold_descriptive": 0.9969071745872498,
+            "spoof_recall_at_0.5": 0.9581832733093237,
+            "bonafide_recall_at_0.5": 0.2876984126984127
+          },
+          "LA_0027": {
+            "n_spoof": 2247,
+            "n_bonafide": 252,
+            "eer": 0.27707313454977006,
+            "auc": 0.8152024568913755,
+            "eer_threshold_descriptive": 0.9948658347129822,
+            "spoof_recall_at_0.5": 0.9523809523809523,
+            "bonafide_recall_at_0.5": 0.3492063492063492
+          },
+          "LA_0028": {
+            "n_spoof": 4557,
+            "n_bonafide": 497,
+            "eer": 0.2170565636522669,
+            "auc": 0.860927469579381,
+            "eer_threshold_descriptive": 0.995324969291687,
+            "spoof_recall_at_0.5": 0.9615975422427036,
+            "bonafide_recall_at_0.5": 0.3641851106639839
+          },
+          "LA_0029": {
+            "n_spoof": 2919,
+            "n_bonafide": 301,
+            "eer": 0.2558617557781018,
+            "auc": 0.8392596791100579,
+            "eer_threshold_descriptive": 0.9939607381820679,
+            "spoof_recall_at_0.5": 0.9643713600548133,
+            "bonafide_recall_at_0.5": 0.34219269102990035
+          },
+          "LA_0030": {
+            "n_spoof": 1960,
+            "n_bonafide": 252,
+            "eer": 0.2658446712018141,
+            "auc": 0.7928692905733722,
+            "eer_threshold_descriptive": 0.9968441724777222,
+            "spoof_recall_at_0.5": 0.9535714285714286,
+            "bonafide_recall_at_0.5": 0.25396825396825395
+          },
+          "LA_0031": {
+            "n_spoof": 2002,
+            "n_bonafide": 217,
+            "eer": 0.22223743997937545,
+            "auc": 0.8526001648121464,
+            "eer_threshold_descriptive": 0.9915317893028259,
+            "spoof_recall_at_0.5": 0.9465534465534465,
+            "bonafide_recall_at_0.5": 0.3456221198156682
+          },
+          "LA_0032": {
+            "n_spoof": 5187,
+            "n_bonafide": 490,
+            "eer": 0.2775840700652731,
+            "auc": 0.7937628608412711,
+            "eer_threshold_descriptive": 0.9913153648376465,
+            "spoof_recall_at_0.5": 0.9427414690572585,
+            "bonafide_recall_at_0.5": 0.3
+          },
+          "LA_0033": {
+            "n_spoof": 2786,
+            "n_bonafide": 287,
+            "eer": 0.3101132841909898,
+            "auc": 0.7605217476131279,
+            "eer_threshold_descriptive": 0.9974949359893799,
+            "spoof_recall_at_0.5": 0.9533381191672649,
+            "bonafide_recall_at_0.5": 0.2961672473867596
+          },
+          "LA_0034": {
+            "n_spoof": 2835,
+            "n_bonafide": 273,
+            "eer": 0.26703296703296703,
+            "auc": 0.8202796028192854,
+            "eer_threshold_descriptive": 0.9922415018081665,
+            "spoof_recall_at_0.5": 0.9492063492063492,
+            "bonafide_recall_at_0.5": 0.3553113553113553
+          },
+          "LA_0035": {
+            "n_spoof": 1309,
+            "n_bonafide": 126,
+            "eer": 0.2779263220439691,
+            "auc": 0.7949967865934252,
+            "eer_threshold_descriptive": 0.9963223934173584,
+            "spoof_recall_at_0.5": 0.9442322383498855,
+            "bonafide_recall_at_0.5": 0.30952380952380953
+          },
+          "LA_0036": {
+            "n_spoof": 4578,
+            "n_bonafide": 448,
+            "eer": 0.2433206367409349,
+            "auc": 0.8301469957248955,
+            "eer_threshold_descriptive": 0.996566891670227,
+            "spoof_recall_at_0.5": 0.962865880297073,
+            "bonafide_recall_at_0.5": 0.3080357142857143
+          },
+          "LA_0037": {
+            "n_spoof": 2226,
+            "n_bonafide": 259,
+            "eer": 0.22778101551686458,
+            "auc": 0.8525238754349267,
+            "eer_threshold_descriptive": 0.9970695376396179,
+            "spoof_recall_at_0.5": 0.9645103324348607,
+            "bonafide_recall_at_0.5": 0.3861003861003861
+          },
+          "LA_0038": {
+            "n_spoof": 812,
+            "n_bonafide": 63,
+            "eer": 0.2673097974822113,
+            "auc": 0.7851376182656971,
+            "eer_threshold_descriptive": 0.9963750243186951,
+            "spoof_recall_at_0.5": 0.9593596059113301,
+            "bonafide_recall_at_0.5": 0.15873015873015872
+          },
+          "LA_0039": {
+            "n_spoof": 4025,
+            "n_bonafide": 497,
+            "eer": 0.2595923366284665,
+            "auc": 0.8189042328505193,
+            "eer_threshold_descriptive": 0.9922234416007996,
+            "spoof_recall_at_0.5": 0.9413664596273292,
+            "bonafide_recall_at_0.5": 0.3501006036217304
+          },
+          "LA_0040": {
+            "n_spoof": 3913,
+            "n_bonafide": 448,
+            "eer": 0.3035874009711219,
+            "auc": 0.7785306989522106,
+            "eer_threshold_descriptive": 0.9971753358840942,
+            "spoof_recall_at_0.5": 0.9591106567850753,
+            "bonafide_recall_at_0.5": 0.22098214285714285
+          },
+          "LA_0041": {
+            "n_spoof": 2779,
+            "n_bonafide": 266,
+            "eer": 0.26310107763110546,
+            "auc": 0.7939744106578068,
+            "eer_threshold_descriptive": 0.9961571097373962,
+            "spoof_recall_at_0.5": 0.9499820079165168,
+            "bonafide_recall_at_0.5": 0.2518796992481203
+          },
+          "LA_0042": {
+            "n_spoof": 2933,
+            "n_bonafide": 280,
+            "eer": 0.24365837026934878,
+            "auc": 0.8329185134674395,
+            "eer_threshold_descriptive": 0.9927120208740234,
+            "spoof_recall_at_0.5": 0.9468121377429254,
+            "bonafide_recall_at_0.5": 0.2785714285714286
+          },
+          "LA_0043": {
+            "n_spoof": 4312,
+            "n_bonafide": 490,
+            "eer": 0.27344619666048237,
+            "auc": 0.790838097762296,
+            "eer_threshold_descriptive": 0.9983254075050354,
+            "spoof_recall_at_0.5": 0.9570964749536178,
+            "bonafide_recall_at_0.5": 0.2795918367346939
+          },
+          "LA_0044": {
+            "n_spoof": 5208,
+            "n_bonafide": 504,
+            "eer": 0.29342677931387606,
+            "auc": 0.7861417416428937,
+            "eer_threshold_descriptive": 0.9966717958450317,
+            "spoof_recall_at_0.5": 0.9598694316436251,
+            "bonafide_recall_at_0.5": 0.25992063492063494
+          },
+          "LA_0045": {
+            "n_spoof": 2912,
+            "n_bonafide": 315,
+            "eer": 0.2349053724053724,
+            "auc": 0.8299483254840397,
+            "eer_threshold_descriptive": 0.9884427189826965,
+            "spoof_recall_at_0.5": 0.9460851648351648,
+            "bonafide_recall_at_0.5": 0.3873015873015873
+          },
+          "LA_0046": {
+            "n_spoof": 5971,
+            "n_bonafide": 672,
+            "eer": 0.2306346996594652,
+            "auc": 0.8400701356157938,
+            "eer_threshold_descriptive": 0.9958362579345703,
+            "spoof_recall_at_0.5": 0.9666722492044884,
+            "bonafide_recall_at_0.5": 0.3392857142857143
+          },
+          "LA_0047": {
+            "n_spoof": 2961,
+            "n_bonafide": 273,
+            "eer": 0.26090458005351624,
+            "auc": 0.8236828464791991,
+            "eer_threshold_descriptive": 0.9950754046440125,
+            "spoof_recall_at_0.5": 0.9476528199932456,
+            "bonafide_recall_at_0.5": 0.32234432234432236
+          },
+          "LA_0048": {
+            "n_spoof": 2576,
+            "n_bonafide": 287,
+            "eer": 0.22019864414482654,
+            "auc": 0.8538627805310883,
+            "eer_threshold_descriptive": 0.9954479336738586,
+            "spoof_recall_at_0.5": 0.967391304347826,
+            "bonafide_recall_at_0.5": 0.37282229965156793
+          },
+          "LA_0049": {
+            "n_spoof": 0,
+            "n_bonafide": 98,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.336734693877551
+          },
+          "LA_0050": {
+            "n_spoof": 0,
+            "n_bonafide": 77,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.2727272727272727
+          },
+          "LA_0051": {
+            "n_spoof": 0,
+            "n_bonafide": 112,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.2857142857142857
+          },
+          "LA_0052": {
+            "n_spoof": 0,
+            "n_bonafide": 56,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.4107142857142857
+          },
+          "LA_0053": {
+            "n_spoof": 0,
+            "n_bonafide": 98,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.3979591836734694
+          },
+          "LA_0054": {
+            "n_spoof": 0,
+            "n_bonafide": 63,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.36507936507936506
+          },
+          "LA_0055": {
+            "n_spoof": 0,
+            "n_bonafide": 91,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.2857142857142857
+          },
+          "LA_0056": {
+            "n_spoof": 0,
+            "n_bonafide": 98,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.35714285714285715
+          },
+          "LA_0057": {
+            "n_spoof": 0,
+            "n_bonafide": 56,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.3392857142857143
+          },
+          "LA_0058": {
+            "n_spoof": 0,
+            "n_bonafide": 98,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.40816326530612246
+          },
+          "LA_0059": {
+            "n_spoof": 0,
+            "n_bonafide": 77,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.23376623376623376
+          },
+          "LA_0060": {
+            "n_spoof": 0,
+            "n_bonafide": 77,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.36363636363636365
+          },
+          "LA_0061": {
+            "n_spoof": 0,
+            "n_bonafide": 70,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.34285714285714286
+          },
+          "LA_0063": {
+            "n_spoof": 0,
+            "n_bonafide": 84,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.35714285714285715
+          },
+          "LA_0064": {
+            "n_spoof": 0,
+            "n_bonafide": 91,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.26373626373626374
+          },
+          "LA_0065": {
+            "n_spoof": 0,
+            "n_bonafide": 77,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.2727272727272727
+          },
+          "LA_0066": {
+            "n_spoof": 0,
+            "n_bonafide": 98,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.35714285714285715
+          },
+          "LA_0067": {
+            "n_spoof": 0,
+            "n_bonafide": 91,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.3626373626373626
+          },
+          "LA_0068": {
+            "n_spoof": 0,
+            "n_bonafide": 77,
+            "eer": null,
+            "auc": null,
+            "eer_threshold_descriptive": null,
+            "note": "EER/AUC require both spoof and bonafide samples",
+            "spoof_recall_at_0.5": null,
+            "bonafide_recall_at_0.5": 0.2987012987012987
+          }
+        }
+      }
+    }
+  }
+}

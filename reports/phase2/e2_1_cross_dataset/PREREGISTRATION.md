@@ -6,8 +6,10 @@
 **Git commit:** unknown at pre-registration; the exact commit and dirty-tree flag
 are recorded in each run's `metrics.json` (`git` field) by the harness.
 **Data manifest:** `manifests/e2_1_asvspoof2021_la.csv`
-(SHA-256 `b1a5f04a4063abcfb87273248a61f9cc1d333d548f4f5dc9e5ff7bc32eccf4c4`,
-181,566 rows: 18,452 bonafide / 163,114 spoof).
+(SHA-256 `8bce8fc086f9120816cd5cb871e9176d6d80300f4cedaf78a0621c12946fb447`,
+181,566 rows: 18,452 bonafide / 163,114 spoof). `source_flac` points at the
+lossless ffmpeg re-encodes under `data/derived/e2_1_la2021/flac/` (see the FLAC
+re-encode note below).
 
 This document fixes the question, split, threshold policy, windowing rule and
 interpretation *before* the scores exist. Any later deviation must be logged in
@@ -41,6 +43,15 @@ subset`. Verified composition: 7 codecs (`alaw`, `ulaw`, `g722`, `gsm`, `opus`,
 `mad_tx`), 13 attacks (A07–A19), `trim` ∈ {`notrim`, `only_speech`}, `subset` ∈
 {`eval`, `progress`, `hidden`}. The `hidden` subset (16,926) is exactly the
 `only_speech` (silence-trimmed) files; `eval`+`progress` (164,640) are `notrim`.
+
+**FLAC re-encode step.** The original FLACs are valid, but the bundled libsndfile
+1.2.2 (used by `librosa`/`soundfile`) fails to decode ~44% of them (`FLAC lost
+sync`, error 161), while `ffmpeg` decodes them correctly. The pipeline therefore
+re-encodes every file losslessly (`ffmpeg -c:a flac`) into
+`data/derived/e2_1_la2021/flac/` (see `scripts/e2_1_transcode_la2021.py`), and
+the manifest points `source_flac` at the re-encoded copies. The re-encode is
+FLAC→FLAC at 16-bit, so the PCM is bit-identical (verified on sampled files) and
+the section 4.2 chain is unchanged.
 
 ## Metric contract (AGENTS.md G4)
 
