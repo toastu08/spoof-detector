@@ -1,7 +1,8 @@
 .PHONY: app test verify-data audit-data evaluate evaluate-rerun freeze-baseline \
 	e1-1-export e1-1-train e1-1-evaluate e1-1-summarize e1-1 \
 	e1-2-export e1-2-train e1-2-evaluate e1-2-summarize e1-2 \
-	e1-4-export e1-4-train e1-4-evaluate e1-4-summarize e1-4 e1-4-trim
+	e1-4-export e1-4-train e1-4-evaluate e1-4-summarize e1-4 e1-4-trim \
+	e2-1-manifest e2-1-evaluate e2-1-summarize e2-1
 
 CHECKPOINTS = \
 	--checkpoint Models/Iteration1/best_audio_spoof_model_unweighted.pth \
@@ -28,6 +29,10 @@ E1_4_SEEDS ?= 42
 E1_4_IMAGE_ROOT ?= data/derived/e1_4_shortcuts
 E1_4_MODEL_ROOT ?= Models/Iteration1/e_1_4
 E1_4_REPORT_ROOT ?= reports/phase1/e1_4_shortcuts
+
+E2_1_REPORT_ROOT ?= reports/phase2/e2_1_cross_dataset
+E2_1_MANIFEST ?= manifests/e2_1_asvspoof2021_la.csv
+E2_1_LA2021_RUNS_ROOT ?= $(E2_1_REPORT_ROOT)/runs/asvspoof2021_la
 
 app:
 	@clear
@@ -155,3 +160,23 @@ e1-4-trim:
 		--output $(E1_4_REPORT_ROOT)/silence_trim_bonafide
 
 e1-4: e1-4-export e1-4-train e1-4-evaluate e1-4-summarize
+
+e2-1-manifest:
+	uv run python scripts/e2_1_build_la2021_manifest.py \
+		--output $(E2_1_MANIFEST)
+
+e2-1-evaluate:
+	uv run python -m spoof_detection.evaluate \
+		$(CHECKPOINTS) \
+		--manifest $(E2_1_MANIFEST) \
+		--source audio --split-name asvspoof2021_la_eval \
+		--output-root $(E2_1_LA2021_RUNS_ROOT) \
+		--experiment-id E2.1 --title "E2.1 ASVspoof 2021 LA cross-dataset"
+
+e2-1-summarize:
+	uv run python scripts/e2_1_summarize_la2021.py \
+		--runs-root $(E2_1_LA2021_RUNS_ROOT) \
+		--manifest $(E2_1_MANIFEST) \
+		--output-root $(E2_1_REPORT_ROOT)
+
+e2-1: e2-1-manifest e2-1-evaluate e2-1-summarize

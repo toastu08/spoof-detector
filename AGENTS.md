@@ -898,6 +898,14 @@ make e1-4-evaluate    # harness output into reports/phase1/e1_4_shortcuts/runs/
 make e1-4-summarize   # regenerates summary.csv, per_attack_eer.csv, feature_probes.csv, RESULTS.md
 make e1-4-trim        # frozen-baseline bonafide silence-trimmed attribution
 
+# E2.1 cross-dataset evaluation — corpus #1: ASVspoof 2021 LA
+# build manifest -> score both frozen checkpoints -> per-codec/subset breakdowns
+make e2-1
+# individual stages
+make e2-1-manifest     # -> manifests/e2_1_asvspoof2021_la.csv
+make e2-1-evaluate     # -> reports/phase2/e2_1_cross_dataset/runs/asvspoof2021_la/<ckpt>/
+make e2-1-summarize    # -> e2_1_la2021_{summary,per_attack}.csv + RESULTS.md
+
 # Smoke-test the harness on a deterministic 100-clip-per-split subset
 uv run python -m spoof_detection.evaluate \
   --checkpoint Models/Iteration1/best_audio_spoof_model_unweighted.pth \

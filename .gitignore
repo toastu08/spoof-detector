@@ -137,6 +137,13 @@ ASVspoof2019*.tar.gz
 # tables stay tracked.
 /reports/phase1/e1_4_shortcuts/runs/**/scores_*.csv
 
+# E2.1 cross-dataset manifests (per-corpus label + provenance CSVs, ~21 MB for
+# ASVspoof 2021 LA) are regenerable with `make e2-1-manifest`. The committed
+# record is the pre-registration (records the manifest SHA-256 and composition)
+# plus the small aggregate tables. Per-clip score CSVs are regenerable.
+/manifests/e2_1_*.csv
+/reports/phase2/e2_1_cross_dataset/runs/**/scores_*.csv
+
 # ---------------------------------------------------------------------------
 # Logs and temporary files
 # ---------------------------------------------------------------------------
