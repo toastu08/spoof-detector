@@ -1,0 +1,714 @@
+{
+  "experiment": "E2.1",
+  "title": "E2.1 In-the-Wild cross-dataset",
+  "frontend": null,
+  "generated_at_utc": "2026-12-04T22:40:05.406990+00:00",
+  "command": "'/home/toastu/Research/Spoof Detection/.venv/bin/python' -m spoof_detection.evaluate --checkpoint Models/Iteration1/best_audio_spoof_model_unweighted.pth --checkpoint Models/Iteration1/best_audio_spoof_model_weighted.pth --manifest manifests/e2_1_in_the_wild.csv --source audio --split-name in_the_wild --output-root reports/phase2/e2_1_cross_dataset/runs/in_the_wild --experiment-id E2.1 --title 'E2.1 In-the-Wild cross-dataset'",
+  "checkpoint": {
+    "path": "Models/Iteration1/best_audio_spoof_model_weighted.pth",
+    "sha256": "214e2c813c4f48602ddf124590daf20a008f18385a5339029736a6c16837eb93",
+    "state_dict_keys": 124,
+    "remapped_keys": 124,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "total_parameters": 11242305,
+    "backbone_parameters": 11176512,
+    "head_parameters": 65793,
+    "head_state_sha256": "48c383336ddd257763adbbf00c94bd0a9047f4597375b7dfa3f683cf9422382a",
+    "head_last_bias": -0.5001046657562256,
+    "batch_norm_steps": [
+      6930
+    ]
+  },
+  "inference": {
+    "source": "audio",
+    "batch_size": 64,
+    "num_workers": 4,
+    "device": "cuda",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true
+  },
+  "preprocessing": {
+    "version": "mel128-magma-4s-v1",
+    "sample_rate": 16000,
+    "target_seconds": 4,
+    "target_length": 64000,
+    "n_mels": 128,
+    "colormap": "magma",
+    "power_to_db_ref": "np.max",
+    "resize": [
+      224,
+      224
+    ],
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "thresholds": {
+    "fixed_0.5": 0.5,
+    "dev_eer": null,
+    "selected_on": null,
+    "source": "none",
+    "policy": "Only the dev EER threshold is selected on data. EER thresholds reported for other splits are descriptive DET points, not operating thresholds."
+  },
+  "partial": false,
+  "limit": null,
+  "sample_selection": "all records",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Linux-7.2.9-201.fc44.x86_64-x86_64-with-glibc2.43",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "librosa": "1.0.0",
+    "matplotlib": "3.11.2",
+    "cuda_available": true,
+    "cudnn_version": 92600,
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "git": {
+    "commit": "4504aed1025a9b41ffe16a938a324e96d3f9e364",
+    "dirty": true,
+    "status_porcelain": [
+      "M src/spoof_detection/evaluate.py",
+      "?? manifests/e2_1_in_the_wild.meta.json",
+      "?? reports/phase2/e2_1_cross_dataset/e2_1_itw_PREREGISTRATION.md",
+      "?? scripts/e2_1_build_itw_manifest.py"
+    ]
+  },
+  "splits": {
+    "in_the_wild": {
+      "provenance": {
+        "dataset": "external manifest",
+        "split": "in_the_wild",
+        "source": "audio",
+        "manifest_path": "manifests/e2_1_in_the_wild.csv",
+        "manifest_sha256": "643c2664624941f05b4a5248aad983aeb86075d4073ab5c4cad60a421e90ff56",
+        "manifest_base_dir": ".",
+        "manifest_rows": 31779
+      },
+      "attack_subset": "unknown",
+      "metrics": {
+        "sample_counts": {
+          "total": 31779,
+          "bonafide": 19963,
+          "spoof": 11816
+        },
+        "attack_ids": [],
+        "speaker_count": 54,
+        "score_summary": {
+          "min": 0.0006705237319692969,
+          "max": 1.0,
+          "mean": 0.7886834260316071
+        },
+        "eer": 0.4531263634948758,
+        "eer_threshold_descriptive": 0.9170407056808472,
+        "auc": 0.564898402854353,
+        "calibration": {
+          "brier": 0.45795264712584877,
+          "ece": 0.44385356735066467,
+          "n_bins": 10,
+          "bins": [
+            {
+              "bin": 0,
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 562,
+              "mean_score": 0.05635743438039601,
+              "spoof_rate": 0.3683274021352313
+            },
+            {
+              "bin": 1,
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 806,
+              "mean_score": 0.15099661816697263,
+              "spoof_rate": 0.34615384615384615
+            },
+            {
+              "bin": 2,
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 1085,
+              "mean_score": 0.25234828308430685,
+              "spoof_rate": 0.34101382488479265
+            },
+            {
+              "bin": 3,
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 1221,
+              "mean_score": 0.3523242503868372,
+              "spoof_rate": 0.3407043407043407
+            },
+            {
+              "bin": 4,
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 1457,
+              "mean_score": 0.4514870726865861,
+              "spoof_rate": 0.31365820178448867
+            },
+            {
+              "bin": 5,
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 1755,
+              "mean_score": 0.5510908957899805,
+              "spoof_rate": 0.3225071225071225
+            },
+            {
+              "bin": 6,
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 2086,
+              "mean_score": 0.6516079904077609,
+              "spoof_rate": 0.3317353787152445
+            },
+            {
+              "bin": 7,
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 2598,
+              "mean_score": 0.7519169659271343,
+              "spoof_rate": 0.31947652040030794
+            },
+            {
+              "bin": 8,
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 3826,
+              "mean_score": 0.8542264933774313,
+              "spoof_rate": 0.3280188186095139
+            },
+            {
+              "bin": 9,
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 16383,
+              "mean_score": 0.9766356803075245,
+              "spoof_rate": 0.4116462186412745
+            }
+          ]
+        },
+        "threshold_metrics": {
+          "fixed_0.5": {
+            "threshold": 0.5,
+            "accuracy": 0.4244626954907329,
+            "balanced_accuracy": 0.512044127014123,
+            "bonafide_recall": 0.17041526824625558,
+            "spoof_recall": 0.8536729857819905,
+            "false_positive_rate": 0.8295847317537445,
+            "false_negative_rate": 0.14632701421800948,
+            "precision": 0.3785274692284599,
+            "confusion": {
+              "tp": 10087,
+              "tn": 3402,
+              "fp": 16561,
+              "fn": 1729
+            },
+            "n": 31779
+          }
+        },
+        "per_attack": {},
+        "per_speaker": {
+          "2Pac": {
+            "n_spoof": 101,
+            "n_bonafide": 59,
+            "eer": 0.3561839234770935,
+            "auc": 0.6643732169827152,
+            "eer_threshold_descriptive": 0.9929448962211609,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.01694915254237288
+          },
+          "Adam Driver": {
+            "n_spoof": 137,
+            "n_bonafide": 80,
+            "eer": 0.5252737226277373,
+            "auc": 0.4980839416058394,
+            "eer_threshold_descriptive": 0.98631751537323,
+            "spoof_recall_at_0.5": 0.948905109489051,
+            "bonafide_recall_at_0.5": 0.0625
+          },
+          "Alan Watts": {
+            "n_spoof": 292,
+            "n_bonafide": 86,
+            "eer": 0.607120101943294,
+            "auc": 0.3408131570563874,
+            "eer_threshold_descriptive": 0.8105944991111755,
+            "spoof_recall_at_0.5": 0.7054794520547946,
+            "bonafide_recall_at_0.5": 0.13953488372093023
+          },
+          "Alec Guinness": {
+            "n_spoof": 1718,
+            "n_bonafide": 1907,
+            "eer": 0.5117200400704958,
+            "auc": 0.476940235502679,
+            "eer_threshold_descriptive": 0.9562302231788635,
+            "spoof_recall_at_0.5": 0.8835855646100116,
+            "bonafide_recall_at_0.5": 0.08390141583639224
+          },
+          "Alexandria Ocasio-Cortez": {
+            "n_spoof": 100,
+            "n_bonafide": 290,
+            "eer": 0.31017241379310345,
+            "auc": 0.7351379310344828,
+            "eer_threshold_descriptive": 0.9954838752746582,
+            "spoof_recall_at_0.5": 0.99,
+            "bonafide_recall_at_0.5": 0.10344827586206896
+          },
+          "Arnold Schwarzenegger": {
+            "n_spoof": 108,
+            "n_bonafide": 243,
+            "eer": 0.5468106995884774,
+            "auc": 0.431832037799116,
+            "eer_threshold_descriptive": 0.8507596850395203,
+            "spoof_recall_at_0.5": 0.7777777777777778,
+            "bonafide_recall_at_0.5": 0.18106995884773663
+          },
+          "Ayn Rand": {
+            "n_spoof": 1104,
+            "n_bonafide": 1389,
+            "eer": 0.38389363633518014,
+            "auc": 0.6716912646988241,
+            "eer_threshold_descriptive": 0.8013677000999451,
+            "spoof_recall_at_0.5": 0.8432971014492754,
+            "bonafide_recall_at_0.5": 0.3650107991360691
+          },
+          "Barack Obama": {
+            "n_spoof": 334,
+            "n_bonafide": 3302,
+            "eer": 0.45814548975942726,
+            "auc": 0.5442895251290272,
+            "eer_threshold_descriptive": 0.8330318331718445,
+            "spoof_recall_at_0.5": 0.7365269461077845,
+            "bonafide_recall_at_0.5": 0.2540884312537856
+          },
+          "Bernie Sanders": {
+            "n_spoof": 1254,
+            "n_bonafide": 1623,
+            "eer": 0.612443139439929,
+            "auc": 0.34709238508246193,
+            "eer_threshold_descriptive": 0.8957081437110901,
+            "spoof_recall_at_0.5": 0.7216905901116427,
+            "bonafide_recall_at_0.5": 0.10967344423906346
+          },
+          "Bill Burr": {
+            "n_spoof": 57,
+            "n_bonafide": 144,
+            "eer": 0.2600511695906432,
+            "auc": 0.8112816764132553,
+            "eer_threshold_descriptive": 0.9973244667053223,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.06944444444444445
+          },
+          "Bill Clinton": {
+            "n_spoof": 703,
+            "n_bonafide": 1129,
+            "eer": 0.39133877712498755,
+            "auc": 0.6450672620315061,
+            "eer_threshold_descriptive": 0.947787344455719,
+            "spoof_recall_at_0.5": 0.9345661450924608,
+            "bonafide_recall_at_0.5": 0.1328609388839681
+          },
+          "Billie Eilish": {
+            "n_spoof": 5,
+            "n_bonafide": 9,
+            "eer": 0.4222222222222222,
+            "auc": 0.35555555555555557,
+            "eer_threshold_descriptive": 0.9706622958183289,
+            "spoof_recall_at_0.5": 0.8,
+            "bonafide_recall_at_0.5": 0.0
+          },
+          "Bob Ross": {
+            "n_spoof": 48,
+            "n_bonafide": 60,
+            "eer": 0.7125,
+            "auc": 0.2746527777777778,
+            "eer_threshold_descriptive": 0.9740675091743469,
+            "spoof_recall_at_0.5": 0.875,
+            "bonafide_recall_at_0.5": 0.03333333333333333
+          },
+          "Boris Johnson": {
+            "n_spoof": 86,
+            "n_bonafide": 209,
+            "eer": 0.1627350617558696,
+            "auc": 0.9159619450317125,
+            "eer_threshold_descriptive": 0.9651131629943848,
+            "spoof_recall_at_0.5": 0.9767441860465116,
+            "bonafide_recall_at_0.5": 0.39712918660287083
+          },
+          "Calvin Coolidge": {
+            "n_spoof": 15,
+            "n_bonafide": 58,
+            "eer": 0.135632183908046,
+            "auc": 0.9494252873563218,
+            "eer_threshold_descriptive": 0.997326135635376,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.15517241379310345
+          },
+          "Christopher Hitchens": {
+            "n_spoof": 541,
+            "n_bonafide": 798,
+            "eer": 0.656416920304458,
+            "auc": 0.2899936995909367,
+            "eer_threshold_descriptive": 0.9045318961143494,
+            "spoof_recall_at_0.5": 0.7578558225508318,
+            "bonafide_recall_at_0.5": 0.07518796992481203
+          },
+          "Dave Chappelle": {
+            "n_spoof": 9,
+            "n_bonafide": 13,
+            "eer": 0.452991452991453,
+            "auc": 0.6239316239316239,
+            "eer_threshold_descriptive": 0.9716215133666992,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.23076923076923078
+          },
+          "Donald Trump": {
+            "n_spoof": 155,
+            "n_bonafide": 3268,
+            "eer": 0.39353061949697954,
+            "auc": 0.6686184704070754,
+            "eer_threshold_descriptive": 0.9372158646583557,
+            "spoof_recall_at_0.5": 0.9225806451612903,
+            "bonafide_recall_at_0.5": 0.1646266829865361
+          },
+          "Dwight Eisenhower": {
+            "n_spoof": 63,
+            "n_bonafide": 205,
+            "eer": 0.19036004645760743,
+            "auc": 0.8638792102206736,
+            "eer_threshold_descriptive": 0.8954986929893494,
+            "spoof_recall_at_0.5": 0.9523809523809523,
+            "bonafide_recall_at_0.5": 0.2634146341463415
+          },
+          "FDR": {
+            "n_spoof": 163,
+            "n_bonafide": 308,
+            "eer": 0.46527169149868536,
+            "auc": 0.5945542187873476,
+            "eer_threshold_descriptive": 0.9811807870864868,
+            "spoof_recall_at_0.5": 0.9386503067484663,
+            "bonafide_recall_at_0.5": 0.06493506493506493
+          },
+          "Frank Sinatra": {
+            "n_spoof": 38,
+            "n_bonafide": 17,
+            "eer": 0.5278637770897833,
+            "auc": 0.47213622291021673,
+            "eer_threshold_descriptive": 0.9828281402587891,
+            "spoof_recall_at_0.5": 0.9473684210526315,
+            "bonafide_recall_at_0.5": 0.0
+          },
+          "George Carlin": {
+            "n_spoof": 84,
+            "n_bonafide": 164,
+            "eer": 0.39155052264808365,
+            "auc": 0.6586091753774681,
+            "eer_threshold_descriptive": 0.9309192895889282,
+            "spoof_recall_at_0.5": 0.9285714285714286,
+            "bonafide_recall_at_0.5": 0.18292682926829268
+          },
+          "George W. Bush": {
+            "n_spoof": 175,
+            "n_bonafide": 55,
+            "eer": 0.6353246753246753,
+            "auc": 0.3223896103896104,
+            "eer_threshold_descriptive": 0.9246485829353333,
+            "spoof_recall_at_0.5": 0.7771428571428571,
+            "bonafide_recall_at_0.5": 0.09090909090909091
+          },
+          "Gilbert Gottfried": {
+            "n_spoof": 127,
+            "n_bonafide": 81,
+            "eer": 0.2938174394867308,
+            "auc": 0.7842422474968407,
+            "eer_threshold_descriptive": 0.9882417321205139,
+            "spoof_recall_at_0.5": 0.9763779527559056,
+            "bonafide_recall_at_0.5": 0.14814814814814814
+          },
+          "Harry Truman": {
+            "n_spoof": 16,
+            "n_bonafide": 47,
+            "eer": 0.20013297872340424,
+            "auc": 0.8683510638297872,
+            "eer_threshold_descriptive": 0.91499924659729,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.40425531914893614
+          },
+          "JFK": {
+            "n_spoof": 273,
+            "n_bonafide": 396,
+            "eer": 0.47237484737484736,
+            "auc": 0.5166685166685167,
+            "eer_threshold_descriptive": 0.8108545541763306,
+            "spoof_recall_at_0.5": 0.7582417582417582,
+            "bonafide_recall_at_0.5": 0.16161616161616163
+          },
+          "Jeff Goldblum": {
+            "n_spoof": 4,
+            "n_bonafide": 56,
+            "eer": 0.2767857142857143,
+            "auc": 0.7991071428571429,
+            "eer_threshold_descriptive": 0.9965787529945374,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.10714285714285714
+          },
+          "Jerry Seinfeld": {
+            "n_spoof": 43,
+            "n_bonafide": 8,
+            "eer": 0.36191860465116277,
+            "auc": 0.6308139534883721,
+            "eer_threshold_descriptive": 0.9730042219161987,
+            "spoof_recall_at_0.5": 0.9534883720930233,
+            "bonafide_recall_at_0.5": 0.0
+          },
+          "Jimmy Carter": {
+            "n_spoof": 11,
+            "n_bonafide": 16,
+            "eer": 0.26136363636363635,
+            "auc": 0.7784090909090909,
+            "eer_threshold_descriptive": 0.9757822751998901,
+            "spoof_recall_at_0.5": 0.9090909090909091,
+            "bonafide_recall_at_0.5": 0.25
+          },
+          "John Cleese": {
+            "n_spoof": 70,
+            "n_bonafide": 59,
+            "eer": 0.473002421307506,
+            "auc": 0.5929782082324455,
+            "eer_threshold_descriptive": 0.8486521244049072,
+            "spoof_recall_at_0.5": 0.8428571428571429,
+            "bonafide_recall_at_0.5": 0.3050847457627119
+          },
+          "Kamala Harris": {
+            "n_spoof": 4,
+            "n_bonafide": 25,
+            "eer": 0.265,
+            "auc": 0.78,
+            "eer_threshold_descriptive": 0.9982537627220154,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.0
+          },
+          "Kanye West": {
+            "n_spoof": 79,
+            "n_bonafide": 75,
+            "eer": 0.13628691983122362,
+            "auc": 0.9118987341772152,
+            "eer_threshold_descriptive": 0.9846866726875305,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.18666666666666668
+          },
+          "Louis C.K.": {
+            "n_spoof": 57,
+            "n_bonafide": 9,
+            "eer": 0.4415204678362573,
+            "auc": 0.5224171539961013,
+            "eer_threshold_descriptive": 0.9743580222129822,
+            "spoof_recall_at_0.5": 0.8947368421052632,
+            "bonafide_recall_at_0.5": 0.2222222222222222
+          },
+          "Louis Farrakhan": {
+            "n_spoof": 108,
+            "n_bonafide": 302,
+            "eer": 0.06551999018886437,
+            "auc": 0.979243316163846,
+            "eer_threshold_descriptive": 0.9946670532226562,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.3708609271523179
+          },
+          "Lyndon Johnson": {
+            "n_spoof": 12,
+            "n_bonafide": 95,
+            "eer": 0.34561403508771926,
+            "auc": 0.6228070175438597,
+            "eer_threshold_descriptive": 0.9212757349014282,
+            "spoof_recall_at_0.5": 0.8333333333333334,
+            "bonafide_recall_at_0.5": 0.22105263157894736
+          },
+          "Malcolm X": {
+            "n_spoof": 46,
+            "n_bonafide": 130,
+            "eer": 0.6344481605351171,
+            "auc": 0.3346153846153846,
+            "eer_threshold_descriptive": 0.861991822719574,
+            "spoof_recall_at_0.5": 0.6739130434782609,
+            "bonafide_recall_at_0.5": 0.038461538461538464
+          },
+          "Mark Zuckerberg": {
+            "n_spoof": 261,
+            "n_bonafide": 321,
+            "eer": 0.5446163211229276,
+            "auc": 0.43580286699848414,
+            "eer_threshold_descriptive": 0.9878038167953491,
+            "spoof_recall_at_0.5": 0.8850574712643678,
+            "bonafide_recall_at_0.5": 0.028037383177570093
+          },
+          "Martin Luther King": {
+            "n_spoof": 283,
+            "n_bonafide": 516,
+            "eer": 0.533257320513874,
+            "auc": 0.4642089188374832,
+            "eer_threshold_descriptive": 0.9601175785064697,
+            "spoof_recall_at_0.5": 0.9151943462897526,
+            "bonafide_recall_at_0.5": 0.04844961240310078
+          },
+          "Milton Friedman": {
+            "n_spoof": 300,
+            "n_bonafide": 289,
+            "eer": 0.32596309111880045,
+            "auc": 0.7504901960784314,
+            "eer_threshold_descriptive": 0.9698838591575623,
+            "spoof_recall_at_0.5": 0.9533333333333334,
+            "bonafide_recall_at_0.5": 0.1453287197231834
+          },
+          "Mitch Hedberg": {
+            "n_spoof": 28,
+            "n_bonafide": 3,
+            "eer": 0.6726190476190477,
+            "auc": 0.2619047619047619,
+            "eer_threshold_descriptive": 0.9848498106002808,
+            "spoof_recall_at_0.5": 0.9285714285714286,
+            "bonafide_recall_at_0.5": 0.0
+          },
+          "Mr. Rogers": {
+            "n_spoof": 96,
+            "n_bonafide": 34,
+            "eer": 0.5,
+            "auc": 0.5,
+            "eer_threshold_descriptive": 0.9412786960601807,
+            "spoof_recall_at_0.5": 0.8125,
+            "bonafide_recall_at_0.5": 0.14705882352941177
+          },
+          "Nelson Mandela": {
+            "n_spoof": 284,
+            "n_bonafide": 97,
+            "eer": 0.49566211703208946,
+            "auc": 0.4797807463336721,
+            "eer_threshold_descriptive": 0.9499890208244324,
+            "spoof_recall_at_0.5": 0.9154929577464789,
+            "bonafide_recall_at_0.5": 0.041237113402061855
+          },
+          "Nick Offerman": {
+            "n_spoof": 11,
+            "n_bonafide": 158,
+            "eer": 0.37802071346375143,
+            "auc": 0.6680092059838896,
+            "eer_threshold_descriptive": 0.916448712348938,
+            "spoof_recall_at_0.5": 1.0,
+            "bonafide_recall_at_0.5": 0.16455696202531644
+          },
+          "Norm MacDonald": {
+            "n_spoof": 93,
+            "n_bonafide": 36,
+            "eer": 0.557347670250896,
+            "auc": 0.3912783751493429,
+            "eer_threshold_descriptive": 0.7316808700561523,
+            "spoof_recall_at_0.5": 0.6129032258064516,
+            "bonafide_recall_at_0.5": 0.2222222222222222
+          },
+          "Orson Welles": {
+            "n_spoof": 176,
+            "n_bonafide": 26,
+            "eer": 0.4189248251748252,
+            "auc": 0.6479458041958042,
+            "eer_threshold_descriptive": 0.8946505784988403,
+            "spoof_recall_at_0.5": 0.8863636363636364,
+            "bonafide_recall_at_0.5": 0.19230769230769232
+          },
+          "Queen Elizabeth II": {
+            "n_spoof": 359,
+            "n_bonafide": 105,
+            "eer": 0.5354688950789229,
+            "auc": 0.4412521554582836,
+            "eer_threshold_descriptive": 0.9359145760536194,
+            "spoof_recall_at_0.5": 0.83008356545961,
+            "bonafide_recall_at_0.5": 0.10476190476190476
+          },
+          "Richard Nixon": {
+            "n_spoof": 126,
+            "n_bonafide": 233,
+            "eer": 0.4453981878874583,
+            "auc": 0.5865181551876831,
+            "eer_threshold_descriptive": 0.8383055329322815,
+            "spoof_recall_at_0.5": 0.8174603174603174,
+            "bonafide_recall_at_0.5": 0.19313304721030042
+          },
+          "Robert Kardashian": {
+            "n_spoof": 40,
+            "n_bonafide": 103,
+            "eer": 0.3990291262135922,
+            "auc": 0.6320388349514563,
+            "eer_threshold_descriptive": 0.8707389831542969,
+            "spoof_recall_at_0.5": 0.9,
+            "bonafide_recall_at_0.5": 0.22330097087378642
+          },
+          "Ronald Reagan": {
+            "n_spoof": 916,
+            "n_bonafide": 620,
+            "eer": 0.45178898436399495,
+            "auc": 0.5478835047189745,
+            "eer_threshold_descriptive": 0.9114354848861694,
+            "spoof_recall_at_0.5": 0.8504366812227074,
+            "bonafide_recall_at_0.5": 0.16451612903225807
+          },
+          "Scarlett Johansson": {
+            "n_spoof": 42,
+            "n_bonafide": 31,
+            "eer": 0.4120583717357911,
+            "auc": 0.6259600614439325,
+            "eer_threshold_descriptive": 0.8158930540084839,
+            "spoof_recall_at_0.5": 0.7380952380952381,
+            "bonafide_recall_at_0.5": 0.22580645161290322
+          },
+          "The Notorious B.I.G.": {
+            "n_spoof": 315,
+            "n_bonafide": 14,
+            "eer": 0.1492063492063492,
+            "auc": 0.9072562358276643,
+            "eer_threshold_descriptive": 0.9986485838890076,
+            "spoof_recall_at_0.5": 0.9968253968253968,
+            "bonafide_recall_at_0.5": 0.2857142857142857
+          },
+          "Tucker Carlson": {
+            "n_spoof": 67,
+            "n_bonafide": 33,
+            "eer": 0.30823156942559926,
+            "auc": 0.7048846675712347,
+            "eer_threshold_descriptive": 0.9539487957954407,
+            "spoof_recall_at_0.5": 0.9701492537313433,
+            "bonafide_recall_at_0.5": 0.06060606060606061
+          },
+          "William F. Buckley": {
+            "n_spoof": 22,
+            "n_bonafide": 4,
+            "eer": 0.5,
+            "auc": 0.4431818181818182,
+            "eer_threshold_descriptive": 0.7914720177650452,
+            "spoof_recall_at_0.5": 0.8636363636363636,
+            "bonafide_recall_at_0.5": 0.25
+          },
+          "Winston Churchill": {
+            "n_spoof": 257,
+            "n_bonafide": 625,
+            "eer": 0.46706303501945523,
+            "auc": 0.5513587548638132,
+            "eer_threshold_descriptive": 0.895297110080719,
+            "spoof_recall_at_0.5": 0.8949416342412452,
+            "bonafide_recall_at_0.5": 0.1056
+          }
+        }
+      }
+    }
+  }
+}

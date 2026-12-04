@@ -423,7 +423,13 @@ def load_manifest_records(
     if source == "image":
         candidates = ("image_path", "img_path")
     elif source == "audio":
-        candidates = ("source_flac", "audio_path", "file_path", "path")
+        candidates = (
+            "source_flac",
+            "source_wav",
+            "audio_path",
+            "file_path",
+            "path",
+        )
     else:
         raise ValueError(f"unknown source: {source}")
 

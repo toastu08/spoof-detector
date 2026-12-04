@@ -1,0 +1,103 @@
+checkpoint,analysis,variable,group,metric,value,n_total,n_bonafide,n_spoof,eer,auc,note
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,bonafide,mean,0.6209992010719831,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,bonafide,median,0.626984,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,bonafide,p10,0.269841,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,bonafide,p90,0.928571,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,spoof,mean,0.6945928082261341,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,spoof,median,0.793651,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,spoof,p10,0.309524,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_padded,spoof,p90,0.944444,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,bonafide,mean,0.8434493237489357,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,bonafide,median,0.851852,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,bonafide,p10,0.666667,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,bonafide,p90,1.0,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,spoof,mean,0.84254895133717,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,spoof,median,0.856209,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,spoof,p10,0.7168975,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,speech_fraction_content,spoof,p90,0.952243,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,bonafide,mean,0.27966814972699494,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,bonafide,median,0.25225,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,bonafide,p10,0.0,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,bonafide,p90,0.64673425,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,spoof,mean,0.193827677852065,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,spoof,median,0.0,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,spoof,p10,0.0,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,padding_fraction,spoof,p90,0.5882421250000001,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,bonafide,mean,3.743000339177478,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,bonafide,median,2.991,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,bonafide,p10,1.413063,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,bonafide,p90,6.8691999999999975,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,spoof,mean,5.208233398188896,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,spoof,median,4.0455315,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,spoof,p10,1.6470315,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,distribution,duration_sec,spoof,p90,10.158562,31779,19963,11816,,,
+best_audio_spoof_model_unweighted,spearman,speech_fraction_padded,all,rho,0.07561726250767849,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,speech_fraction_padded,bonafide,rho,0.03134685864223103,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,speech_fraction_padded,spoof,rho,0.13711408788855023,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,speech_fraction_content,all,rho,0.2392869366603822,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,speech_fraction_content,bonafide,rho,0.25296079545364053,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,speech_fraction_content,spoof,rho,0.23784695373194123,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,padding_fraction,all,rho,-0.0033075051451118484,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,padding_fraction,bonafide,rho,0.0422029648164904,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,padding_fraction,spoof,rho,-0.04529168680386883,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,duration_sec,all,rho,0.01270916868426422,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,duration_sec,bonafide,rho,-0.033617597686310764,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,spearman,duration_sec,spoof,rho,0.04730034845145358,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_unweighted,quintile,speech_fraction_padded,q1,eer_auc,,6528,4642,1886,0.4804967827978488,0.5333167633982318,fraction range 0.056-0.381
+best_audio_spoof_model_unweighted,quintile,speech_fraction_padded,q2,eer_auc,,6402,4427,1975,0.49051636534156057,0.5215038901104557,fraction range 0.389-0.579
+best_audio_spoof_model_unweighted,quintile,speech_fraction_padded,q3,eer_auc,,6221,4125,2096,0.4918840504279436,0.513630869766366,fraction range 0.587-0.794
+best_audio_spoof_model_unweighted,quintile,speech_fraction_padded,q4,eer_auc,,6484,3444,3040,0.5164989455345681,0.4879891707164252,fraction range 0.802-0.905
+best_audio_spoof_model_unweighted,quintile,speech_fraction_padded,q5,eer_auc,,6144,3325,2819,0.43668570148322206,0.596678766799937,fraction range 0.913-1.000
+best_audio_spoof_model_unweighted,matched,speech_fraction_padded,padded,eer_auc,,23632,11816,11816,0.4827352742044685,0.5321957923490818,class-balanced within 5 quantile bins
+best_audio_spoof_model_unweighted,matched,speech_fraction_content,content,eer_auc,,23186,11593,11593,0.4770119899939619,0.5388072413379791,class-balanced within 5 quantile bins
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,bonafide,mean,0.6209992010719831,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,bonafide,median,0.626984,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,bonafide,p10,0.269841,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,bonafide,p90,0.928571,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,spoof,mean,0.6945928082261341,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,spoof,median,0.793651,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,spoof,p10,0.309524,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_padded,spoof,p90,0.944444,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,bonafide,mean,0.8434493237489357,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,bonafide,median,0.851852,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,bonafide,p10,0.666667,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,bonafide,p90,1.0,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,spoof,mean,0.84254895133717,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,spoof,median,0.856209,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,spoof,p10,0.7168975,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,speech_fraction_content,spoof,p90,0.952243,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,bonafide,mean,0.27966814972699494,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,bonafide,median,0.25225,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,bonafide,p10,0.0,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,bonafide,p90,0.64673425,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,spoof,mean,0.193827677852065,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,spoof,median,0.0,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,spoof,p10,0.0,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,padding_fraction,spoof,p90,0.5882421250000001,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,bonafide,mean,3.743000339177478,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,bonafide,median,2.991,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,bonafide,p10,1.413063,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,bonafide,p90,6.8691999999999975,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,spoof,mean,5.208233398188896,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,spoof,median,4.0455315,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,spoof,p10,1.6470315,31779,19963,11816,,,
+best_audio_spoof_model_weighted,distribution,duration_sec,spoof,p90,10.158562,31779,19963,11816,,,
+best_audio_spoof_model_weighted,spearman,speech_fraction_padded,all,rho,0.09705479211963561,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,speech_fraction_padded,bonafide,rho,0.047105881150364286,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,speech_fraction_padded,spoof,rho,0.15044558548321185,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,speech_fraction_content,all,rho,0.22555662219775366,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,speech_fraction_content,bonafide,rho,0.23681158622366205,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,speech_fraction_content,spoof,rho,0.23278147885833586,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,padding_fraction,all,rho,-0.03165652012759867,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,padding_fraction,bonafide,rho,0.01977710234032917,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,padding_fraction,spoof,rho,-0.06343562164090423,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,duration_sec,all,rho,0.041126041532218556,31779,19963,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,duration_sec,bonafide,rho,-0.011884665835486325,19963,19963,0,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,spearman,duration_sec,spoof,rho,0.06446060437390978,11816,0,11816,,,rank correlation of score with the covariate
+best_audio_spoof_model_weighted,quintile,speech_fraction_padded,q1,eer_auc,,6528,4642,1886,0.4537771913320354,0.5613031439167397,fraction range 0.056-0.381
+best_audio_spoof_model_weighted,quintile,speech_fraction_padded,q2,eer_auc,,6402,4427,1975,0.46425038529392426,0.5466023509362857,fraction range 0.389-0.579
+best_audio_spoof_model_weighted,quintile,speech_fraction_padded,q3,eer_auc,,6221,4125,2096,0.47998091603053433,0.5329493407356003,fraction range 0.587-0.794
+best_audio_spoof_model_weighted,quintile,speech_fraction_padded,q4,eer_auc,,6484,3444,3040,0.49182311724433037,0.518096737652057,fraction range 0.802-0.905
+best_audio_spoof_model_weighted,quintile,speech_fraction_padded,q5,eer_auc,,6144,3325,2819,0.415366938097283,0.6212935318075252,fraction range 0.913-1.000
+best_audio_spoof_model_weighted,matched,speech_fraction_padded,padded,eer_auc,,23632,11816,11816,0.4611543669600542,0.5568869643722362,class-balanced within 5 quantile bins
+best_audio_spoof_model_weighted,matched,speech_fraction_content,content,eer_auc,,23186,11593,11593,0.4570861726904166,0.5629396165999898,class-balanced within 5 quantile bins

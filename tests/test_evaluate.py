@@ -8,6 +8,7 @@ import json
 import sys
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 
 import numpy as np
@@ -276,6 +277,36 @@ class EvaluationCLITest(unittest.TestCase):
         self.assertEqual([record.clip_id for record in records], ["one", "two"])
         self.assertEqual(provenance["manifest_rows"], 2)
         self.assertEqual(len(provenance["manifest_sha256"]), 64)
+
+    def test_manifest_loader_accepts_source_wav(self) -> None:
+        wav_path = self.root / "clip.wav"
+        with wave.open(str(wav_path), "wb") as handle:
+            handle.setnchannels(1)
+            handle.setsampwidth(2)
+            handle.setframerate(16_000)
+            handle.writeframes(np.zeros(1_600, dtype="<i2").tobytes())
+        manifest = self.root / "audio-manifest.csv"
+        pd.DataFrame(
+            [
+                {
+                    "clip_id": "zero",
+                    "source_wav": "clip.wav",
+                    "label": "bona-fide",
+                    "speaker_id": "s1",
+                    "attack_id": "-",
+                }
+            ]
+        ).to_csv(manifest, index=False)
+        records, provenance = load_manifest_records(
+            manifest,
+            source="audio",
+            base_dir=self.root,
+            split_name="external",
+        )
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0].source_path, wav_path.resolve())
+        self.assertEqual(records[0].label, 0)
+        self.assertEqual(provenance["manifest_rows"], 1)
 
     def test_manifest_requires_label_column(self) -> None:
         manifest = self.root / "no-label.csv"

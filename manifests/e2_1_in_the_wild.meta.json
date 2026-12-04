@@ -1,0 +1,105 @@
+{
+  "dataset": "In-the-Wild",
+  "paper": "M\u00fcller et al., Does Audio Deepfake Detection Generalize? (arXiv:2203.16263)",
+  "source": {
+    "repository": "https://huggingface.co/datasets/mueller91/In-The-Wild",
+    "commit": "226b68c2ea2d28f3b45ff7e2c564ec2014f3949b",
+    "archive": "release_in_the_wild.zip",
+    "archive_size_bytes": 8161489023,
+    "archive_sha256": "46665f30a6758b45642c659c7e0e80da2ba3d121b064716824a56a010ddf9e1a",
+    "license": "CC-BY-SA-4.0 per the HF dataset card; the audio is scrape-derived and is used for evaluation only"
+  },
+  "validated_at_utc": "2026-12-04T22:02:44.453083+00:00",
+  "command": "uv run python scripts/e2_1_build_itw_manifest.py",
+  "data_root": "data/In-The-Wild",
+  "metadata": {
+    "path": "data/In-The-Wild/meta.csv",
+    "sha256": "2e404150eff3cf171b766da81013a93248cbb219682fff420bbadb6b86a18795",
+    "crc32": "35bc542c",
+    "rows": 31779
+  },
+  "manifest": {
+    "path": "manifests/e2_1_in_the_wild.csv",
+    "sha256": "643c2664624941f05b4a5248aad983aeb86075d4073ab5c4cad60a421e90ff56",
+    "rows": 31779,
+    "split_name": "in_the_wild"
+  },
+  "validation": {
+    "status": "pass",
+    "problems": [],
+    "gates": [
+      "metadata columns file,speaker,label",
+      "31,779 rows and 19,963/11,816 labels",
+      "54 unique speakers",
+      "contiguous file IDs 0..31778",
+      "0 missing / 0 extra audio files",
+      "16 kHz mono, finite samples, non-empty",
+      "0 duplicate raw or PCM hashes"
+    ]
+  },
+  "counts": {
+    "total": 31779,
+    "bonafide": 19963,
+    "spoof": 11816,
+    "speakers": 54,
+    "total_hours": 37.851,
+    "expected_total_hours": 37.85
+  },
+  "audio": {
+    "files": 31779,
+    "total_bytes": 8722611294,
+    "sample_rate": 16000,
+    "channels": 1,
+    "format": "WAV",
+    "subtype": "FLOAT",
+    "peak_max": 1.2171
+  },
+  "duration": {
+    "bonafide": {
+      "clips": 19963,
+      "hours": 20.756,
+      "duration_median_sec": 2.991,
+      "duration_mean_sec": 3.743,
+      "clips_shorter_than_4s": 13543,
+      "clips_longer_than_4s": 6418,
+      "padding_hours": 6.203,
+      "truncation_hours": 4.778,
+      "speech_fraction_padded_median": 0.627,
+      "speech_fraction_content_median": 0.852
+    },
+    "spoof": {
+      "clips": 11816,
+      "hours": 17.095,
+      "duration_median_sec": 4.046,
+      "duration_mean_sec": 5.208,
+      "clips_shorter_than_4s": 5842,
+      "clips_longer_than_4s": 5974,
+      "padding_hours": 2.545,
+      "truncation_hours": 6.51,
+      "speech_fraction_padded_median": 0.794,
+      "speech_fraction_content_median": 0.856
+    }
+  },
+  "windowing": {
+    "policy": "canonical section 4.2 chain; pad short, truncate long",
+    "target_seconds": 4,
+    "target_length": 64000
+  },
+  "speech_fraction": {
+    "definition": "E1.4 frame RMS within 30 dB of the clip peak",
+    "speech_db_gap": 30.0,
+    "padded": "computed on the fixed 4 s input (includes zero padding)",
+    "content": "computed on the unpadded clip"
+  },
+  "duplicates": {
+    "raw_sha256_duplicate_groups": 0,
+    "pcm_sha256_duplicate_groups": 0,
+    "cross_label_pcm_duplicate_groups": 0
+  },
+  "remote_integrity": {
+    "status": "verified_one_off",
+    "checked_at_utc": "2026-12-05",
+    "method": "HTTP range request for the zip64 central directory of the official HF archive; CRC32 of every local file compared to the archive entry",
+    "result": "31,779/31,779 WAVs and meta.csv byte-identical"
+  }
+}

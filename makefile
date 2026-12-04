@@ -2,7 +2,8 @@
 	e1-1-export e1-1-train e1-1-evaluate e1-1-summarize e1-1 \
 	e1-2-export e1-2-train e1-2-evaluate e1-2-summarize e1-2 \
 	e1-4-export e1-4-train e1-4-evaluate e1-4-summarize e1-4 e1-4-trim \
-	e2-1-transcode e2-1-manifest e2-1-evaluate e2-1-summarize e2-1
+	e2-1-transcode e2-1-manifest e2-1-evaluate e2-1-summarize e2-1 \
+	e2-1-itw-manifest e2-1-itw-evaluate e2-1-itw-summarize e2-1-itw
 
 CHECKPOINTS = \
 	--checkpoint Models/Iteration1/best_audio_spoof_model_unweighted.pth \
@@ -34,6 +35,8 @@ E2_1_REPORT_ROOT ?= reports/phase2/e2_1_cross_dataset
 E2_1_MANIFEST ?= manifests/e2_1_asvspoof2021_la.csv
 E2_1_LA2021_RUNS_ROOT ?= $(E2_1_REPORT_ROOT)/runs/asvspoof2021_la
 E2_1_TRANSCODE_DIR ?= data/derived/e2_1_la2021/flac
+E2_1_ITW_MANIFEST ?= manifests/e2_1_in_the_wild.csv
+E2_1_ITW_RUNS_ROOT ?= $(E2_1_REPORT_ROOT)/runs/in_the_wild
 
 app:
 	@clear
@@ -187,3 +190,22 @@ e2-1-summarize:
 		--output-root $(E2_1_REPORT_ROOT)
 
 e2-1: e2-1-manifest e2-1-evaluate e2-1-summarize
+
+e2-1-itw-manifest:
+	uv run python scripts/e2_1_build_itw_manifest.py
+
+e2-1-itw-evaluate:
+	uv run python -m spoof_detection.evaluate \
+		$(CHECKPOINTS) \
+		--manifest $(E2_1_ITW_MANIFEST) \
+		--source audio --split-name in_the_wild \
+		--output-root $(E2_1_ITW_RUNS_ROOT) \
+		--experiment-id E2.1 --title "E2.1 In-the-Wild cross-dataset"
+
+e2-1-itw-summarize:
+	uv run python scripts/e2_1_summarize_itw.py \
+		--runs-root $(E2_1_ITW_RUNS_ROOT) \
+		--manifest $(E2_1_ITW_MANIFEST) \
+		--output-root $(E2_1_REPORT_ROOT)
+
+e2-1-itw: e2-1-itw-manifest e2-1-itw-evaluate e2-1-itw-summarize
